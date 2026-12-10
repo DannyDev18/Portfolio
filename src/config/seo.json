@@ -1,0 +1,47 @@
+{
+  "siteName": "Daniel Moyolema",
+  "defaultImage": "/og-image.png",
+  "imageAlt": "Daniel Moyolema, Desarrollador Full-Stack",
+  "locale": "es_EC",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Daniel Moyolema | Desarrollador Full-Stack en Ecuador",
+      "description": "Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL.",
+      "changefreq": "monthly",
+      "priority": "1.0"
+    },
+    {
+      "path": "/about",
+      "title": "Sobre mí | Daniel Moyolema",
+      "description": "Conoce la experiencia, habilidades y formación de Daniel Moyolema, desarrollador Full-Stack e Ingeniero en Tecnologías de la Información.",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/projects",
+      "title": "Proyectos | Daniel Moyolema",
+      "description": "Proyectos de desarrollo web y APIs de Daniel Moyolema: sistemas de pedidos con FastAPI y React, facturación con ASP.NET Core y más.",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
+    {
+      "path": "/certifications",
+      "title": "Certificaciones | Daniel Moyolema",
+      "description": "Certificaciones de Daniel Moyolema en Python, Scrum y Cloud Computing, con certificados verificables en PDF.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/contact",
+      "title": "Contacto | Daniel Moyolema",
+      "description": "Contacta a Daniel Moyolema por WhatsApp o LinkedIn para proyectos de desarrollo web, APIs o colaboraciones. Descarga su CV.",
+      "changefreq": "yearly",
+      "priority": "0.6"
+    }
+  ],
+  "notFound": {
+    "title": "Página no encontrada | Daniel Moyolema",
+    "description": "La página que buscas no existe."
+  }
+}

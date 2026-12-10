@@ -1,7 +1,7 @@
 {
-  "short_name": "Daniel Portfolio",
-  "name": "Daniel Developer Portfolio - Full Stack Developer",
-  "description": "Professional portfolio showcasing full-stack development projects and skills",
+  "short_name": "Daniel Moyolema",
+  "name": "Daniel Moyolema - Portafolio de Desarrollador Full-Stack",
+  "description": "Portafolio con proyectos, habilidades y certificaciones de Daniel Moyolema",
   "icons": [
     {
       "src": "favicon.svg",
@@ -17,21 +17,18 @@
     {
       "src": "logo192.png",
       "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "maskable any"
+      "sizes": "192x192"
     },
     {
       "src": "logo512.png",
       "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "maskable any"
+      "sizes": "512x512"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "theme_color": "#000000",
   "background_color": "#000000",
-  "categories": ["productivity", "portfolio", "developer"],
-  "lang": "en-US"
+  "categories": ["portfolio", "developer"],
+  "lang": "es"
 }

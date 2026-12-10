@@ -1,6 +1,12 @@
-# Redirect rules for Netlify
-/*    /index.html   200
+# Las reglas se evalúan en orden; la primera que coincide gana.
 
-# Social media shortcuts  
-/github   https://github.com/daniel-devlp   301!
-/linkedin https://linkedin.com/in/daniel-developer   301!
+# 1) Dominio por defecto de Netlify -> dominio propio (evita contenido duplicado)
+https://danielmoyolemaportfolio.netlify.app/*   https://portfolio.dannydevec.me/:splat   301!
+
+# 2) Atajos a redes sociales
+/github     https://github.com/DannyDev18                301!
+/linkedin   https://www.linkedin.com/in/dannydevlp/      301!
+
+# Sin regla catch-all "/* /index.html 200": cada ruta tiene su propio HTML generado
+# en el build (scripts/prerender-meta.js) y las rutas inexistentes reciben 404.html
+# con status 404 real. Si agregas una ruta nueva, añádela en src/config/seo.json.

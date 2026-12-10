@@ -1,69 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Daniel - Full Stack Developer Portfolio. Showcasing modern web applications, React projects, and innovative development solutions." />
-    <meta name="keywords" content="Full Stack Developer, React, TypeScript, JavaScript, Portfolio, Web Development, Frontend, Backend" />
-    <meta name="author" content="Daniel Developer" />
-    <meta name="robots" content="index, follow" />
-    
-    <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Daniel - Full Stack Developer Portfolio" />
-    <meta property="og:description" content="Professional portfolio showcasing cutting-edge web development projects and technical expertise." />
-    <meta property="og:image" content="%PUBLIC_URL%/assets/social-preview.jpg" />
-    <meta property="og:url" content="https://daniel-portfolio.dev" />
-    <meta property="og:site_name" content="Daniel Developer Portfolio" />
-    
-    <!-- Twitter Card Meta Tags -->
+
+    <!--
+      SEO. Los valores de título, descripción, canonical y og:url de esta plantilla
+      corresponden a "/" y se sobrescriben por ruta en el build (scripts/prerender-meta.js)
+      y en el navegador (hook useSeo). Los textos viven en src/config/seo.json.
+    -->
+    <title>Daniel Moyolema | Desarrollador Full-Stack en Ecuador</title>
+    <meta name="description" content="Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL." />
+    <meta name="author" content="Daniel Moyolema" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="%REACT_APP_SITE_URL%/" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content="Daniel Moyolema" />
+    <meta property="og:title" content="Daniel Moyolema | Desarrollador Full-Stack en Ecuador" />
+    <meta property="og:description" content="Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL." />
+    <meta property="og:url" content="%REACT_APP_SITE_URL%/" />
+    <meta property="og:image" content="%REACT_APP_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daniel Moyolema, Desarrollador Full-Stack" />
+    <meta property="profile:first_name" content="Daniel" />
+    <meta property="profile:last_name" content="Moyolema" />
+
+    <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel - Full Stack Developer Portfolio" />
-    <meta name="twitter:description" content="Professional portfolio showcasing cutting-edge web development projects and technical expertise." />
-    <meta name="twitter:image" content="%PUBLIC_URL%/assets/social-preview.jpg" />
-    
-    <!-- Performance and PWA -->
+    <meta name="twitter:title" content="Daniel Moyolema | Desarrollador Full-Stack en Ecuador" />
+    <meta name="twitter:description" content="Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL." />
+    <meta name="twitter:image" content="%REACT_APP_SITE_URL%/og-image.png" />
+    <meta name="twitter:image:alt" content="Daniel Moyolema, Desarrollador Full-Stack" />
+
+    <!-- Iconos y PWA -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="icon" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Structured Data -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    />
+
+    <!-- Datos estructurados: https://developers.google.com/search/docs/appearance/structured-data/profile-page -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Daniel Developer",
-      "jobTitle": "Full Stack Developer",
-      "url": "https://daniel-portfolio.dev",
-      "sameAs": [
-        "https://github.com/daniel-devlp",
-        "https://linkedin.com/in/daniel-developer"
-      ],
-      "knowsAbout": ["JavaScript", "React", "TypeScript", "Node.js", "Full Stack Development"]
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "%REACT_APP_SITE_URL%/#website",
+          "url": "%REACT_APP_SITE_URL%/",
+          "name": "Daniel Moyolema",
+          "inLanguage": "es",
+          "publisher": { "@id": "%REACT_APP_SITE_URL%/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "%REACT_APP_SITE_URL%/#profilepage",
+          "url": "%REACT_APP_SITE_URL%/",
+          "name": "Daniel Moyolema | Desarrollador Full-Stack",
+          "inLanguage": "es",
+          "isPartOf": { "@id": "%REACT_APP_SITE_URL%/#website" },
+          "mainEntity": { "@id": "%REACT_APP_SITE_URL%/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "%REACT_APP_SITE_URL%/#person",
+          "name": "Daniel Moyolema",
+          "alternateName": "Luis Daniel Moyolema Torres",
+          "jobTitle": "Desarrollador Full-Stack",
+          "url": "%REACT_APP_SITE_URL%/",
+          "image": "%REACT_APP_SITE_URL%/og-image.png",
+          "address": { "@type": "PostalAddress", "addressCountry": "EC" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad Técnica de Ambato" },
+          "knowsAbout": ["React", "TypeScript", "JavaScript", "ASP.NET Core", "C#", "Python", "FastAPI", "PostgreSQL", "SQL Server", "MongoDB", "Docker", "Scrum"],
+          "sameAs": [
+            "https://github.com/DannyDev18",
+            "https://www.linkedin.com/in/dannydevlp/"
+          ]
+        }
+      ]
     }
     </script>
-    
-    <title>Daniel - Full Stack Developer | Modern Web Solutions</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Necesitas habilitar JavaScript para ver este sitio.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

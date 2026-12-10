@@ -1,13 +1,5 @@
-# Daniel Developer Portfolio - Robots.txt
-# https://www.robotstxt.org/robotstxt.html
-
+# https://developers.google.com/search/docs/crawling-indexing/robots/intro
 User-agent: *
 Allow: /
-Disallow: /private/
-Disallow: /*.json$
 
-# Sitemap location (add your sitemap URL when available)
-Sitemap: https://daniel-portfolio.dev/sitemap.xml
-
-# Crawl-delay for respectful crawling
-Crawl-delay: 1
+Sitemap: https://portfolio.dannydevec.me/sitemap.xml
