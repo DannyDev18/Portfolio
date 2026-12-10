@@ -45,10 +45,10 @@ Prioridad: variables del sistema/Netlify > `.env.local` > `.env`.
 ```
 src/
   assets/         imágenes (WebP) y documentos PDF (CV y certificados)
-  components/     Navbar, Footer, ErrorBoundary, WhatsAppButton y UI compartida
+  components/     Navbar, Footer, ErrorBoundary, WhatsAppButton, Projects (tarjeta y panel de detalle) y UI compartida
   config/         env.ts (variables de entorno) y seo.json (metadatos por ruta)
-  constants/      datos del portafolio: proyectos, hackatones, tecnologías, certificaciones
-  hooks/          useSeo, useScrollAnimation, useTypingAnimation, useScrollDirection
+  constants/      datos del portafolio: proyectos, experiencia, formación, hackatones, tecnologías, certificaciones
+  hooks/          useSeo
   pages/          Home, About, Projects, Certifications, Hackathons, Contact, NotFound
 scripts/
   generate-seo.js   antes del build: sitemap.xml y robots.txt
@@ -58,7 +58,15 @@ scripts/
 Para **agregar un proyecto, hackatón o certificación**, edita `src/constants/index.ts`.
 Las tecnologías de cada tarjeta se agrupan por área (Frontend, Backend, Datos y BI, IA y
 Machine Learning...) según `TECH_AREA_BY_NAME`; si usas una tecnología nueva, agrégala ahí
-(un test avisa si alguna queda sin área). En proyectos de equipo, `role` indica qué hiciste.
+(un test avisa si alguna queda sin área). En proyectos de equipo, `role` indica qué hiciste,
+y `context` marca si fue freelance, académico o personal.
+
+Los colores, sombras y animaciones están definidos una sola vez en `tailwind.config.js`
+(`paper`, `surface`, `line`, `ink`, `accent`, `award`) y los componentes base (`btn-*`, `chip`,
+`card`, `container-page`) en `src/styles/globals.css`. Cada proyecto tiene un enlace directo a su
+detalle: `/projects?proyecto=<id>`.
+
+Para **actualizar el CV**, reemplaza `src/assets/documents/CV_Daniel Moyolema.pdf` manteniendo el nombre.
 Para **agregar una página**, crea el componente, regístralo en `src/App.tsx` y en
 `NAVIGATION_ITEMS`, y añade su ruta en `src/config/seo.json` (de lo contrario Netlify
 devolverá 404 al entrar directamente a esa URL).

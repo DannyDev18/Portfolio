@@ -72,3 +72,15 @@ test('todas las tecnologías de proyectos y hackatones tienen un área asignada'
   const sinArea = all.filter((tech) => !TECH_AREA_BY_NAME.has(tech.toLowerCase()));
   expect(sinArea).toEqual([]);
 });
+
+test('el enlace directo a un proyecto abre su panel de detalle con el rol', async () => {
+  const project = PROJECTS.find((item) => item.role)!;
+  renderAt(`/projects?proyecto=${project.id}`);
+  const dialog = await screen.findByRole('dialog', { name: project.title }, { timeout: 3000 });
+  expect(within(dialog).getByText(project.role!)).toBeInTheDocument();
+});
+
+test('no quedan proyectos eliminados ni datos de prueba', () => {
+  expect(PROJECTS.some((project) => /football/i.test(project.id))).toBe(false);
+  expect(PROJECTS.find((project) => project.id === 'ai-virtual-fitting')?.liveUrl).toBe('https://vestidor.dannydevec.me/');
+});
