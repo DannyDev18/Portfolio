@@ -1,16 +1,17 @@
 /**
- * Tecnologías de un proyecto agrupadas por área (Frontend, Backend, Datos y BI...).
- * - variant "full": una fila por área con sus tecnologías.
- * - variant "areas": solo los nombres de las áreas (para tarjetas compactas).
+ * Tecnologías agrupadas por área (Frontend, Backend, Datos y BI...), cada área con su color.
+ * - variant "rows": una fila por área, con la etiqueta a la izquierda y las tecnologías a la derecha.
+ * - variant "areas": solo los nombres de las áreas, para tarjetas compactas.
  */
 
-import React from 'react';
-import { TECH_AREA_BY_NAME, TECH_AREA_LABELS, TECHNOLOGIES } from '../../constants';
+import React, { CSSProperties } from 'react';
+import { TECH_AREA_BY_NAME, TECH_AREA_LABELS } from '../../constants';
 import { TechArea } from '../../types';
+import { techIcon } from './techIcons';
 
 type AreaKey = TechArea | 'other';
 
-interface TechGroup {
+export interface TechGroup {
   area: AreaKey;
   label: string;
   items: string[];
@@ -18,12 +19,21 @@ interface TechGroup {
 
 const AREA_ORDER = Object.keys(TECH_AREA_LABELS) as TechArea[];
 
-const techIconByName = new Map(TECHNOLOGIES.map((tech) => [tech.name.toLowerCase(), tech.icon]));
+/** Área de una tecnología, o "other" si no está catalogada */
+export const areaOf = (tech: string): AreaKey => TECH_AREA_BY_NAME.get(tech.toLowerCase()) ?? 'other';
+
+/** Estilo con la variable --c del color del área, para .chip-area y similares */
+// El sitio usa un único acento: las áreas se distinguen por nombre, no por color.
+// Se conservan estas funciones (y el parámetro `area`) para no tocar cada componente.
+export const areaStyle = (_area: AreaKey): CSSProperties => ({ '--c': 'var(--accent)' }) as CSSProperties;
+
+/** Color de acento (para puntos, bordes o fondos) */
+export const areaColor = (_area: AreaKey, alpha = 1) => `rgb(var(--accent) / ${alpha})`;
 
 export const groupTechnologies = (technologies: string[]): TechGroup[] => {
   const groups = new Map<AreaKey, string[]>();
   technologies.forEach((tech) => {
-    const area: AreaKey = TECH_AREA_BY_NAME.get(tech.toLowerCase()) ?? 'other';
+    const area = areaOf(tech);
     groups.set(area, [...(groups.get(area) ?? []), tech]);
   });
 
@@ -37,23 +47,32 @@ export const groupTechnologies = (technologies: string[]): TechGroup[] => {
     }));
 };
 
+/** Chip de una tecnología con su logotipo y el color de su área */
+export const TechChip: React.FC<{ name: string; className?: string }> = ({ name, className = '' }) => {
+  const Icon = techIcon(name);
+  return (
+    <span className={`chip-area ${className}`} style={areaStyle(areaOf(name))}>
+      {Icon && <Icon className="h-3 w-3 flex-none" aria-hidden="true" />}
+      {name}
+    </span>
+  );
+};
+
 interface TechStackProps {
   technologies: string[];
-  variant?: 'full' | 'areas';
+  variant?: 'rows' | 'areas';
   className?: string;
 }
 
-const TechStack: React.FC<TechStackProps> = ({ technologies, variant = 'full', className = '' }) => {
+const TechStack: React.FC<TechStackProps> = ({ technologies, variant = 'rows', className = '' }) => {
   const groups = groupTechnologies(technologies);
 
   if (variant === 'areas') {
     return (
-      <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Áreas del proyecto">
+      <ul className={`flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-ink-muted ${className}`} aria-label="Áreas">
         {groups.map((group) => (
-          <li
-            key={group.area}
-            className="px-3 py-1 bg-bg-glass border border-border-light text-xs font-medium text-text-accent rounded-full"
-          >
+          <li key={group.area} className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: areaColor(group.area) }} aria-hidden="true" />
             {group.label}
           </li>
         ))}
@@ -62,23 +81,17 @@ const TechStack: React.FC<TechStackProps> = ({ technologies, variant = 'full', c
   }
 
   return (
-    <dl className={`space-y-3 ${className}`}>
+    <dl className={`grid gap-x-4 gap-y-2.5 text-sm sm:grid-cols-[9.5rem_1fr] ${className}`}>
       {groups.map((group) => (
-        <div key={group.area} className="space-y-1.5">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-text-muted">{group.label}</dt>
-          <dd className="flex flex-wrap gap-2">
-            {group.items.map((tech) => {
-              const icon = techIconByName.get(tech.toLowerCase());
-              return (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-full"
-                >
-                  {icon && <img src={icon} alt="" className="w-3 h-3 object-contain" />}
-                  {tech}
-                </span>
-              );
-            })}
+        <div key={group.area} className="contents">
+          <dt className="flex items-center gap-2 pt-0.5 text-[13px] text-ink-muted">
+            <span className="h-2 w-2 flex-none rounded-full" style={{ backgroundColor: areaColor(group.area) }} aria-hidden="true" />
+            {group.label}
+          </dt>
+          <dd className="flex flex-wrap gap-1.5">
+            {group.items.map((tech) => (
+              <TechChip key={tech} name={tech} />
+            ))}
           </dd>
         </div>
       ))}
@@ -87,3 +100,19 @@ const TechStack: React.FC<TechStackProps> = ({ technologies, variant = 'full', c
 };
 
 export default TechStack;
+
+/**
+ * Todas las tecnologías usadas en proyectos y hackatones, agrupadas por área
+ * y ordenadas por cuántos proyectos las usan (de más a menos).
+ */
+export const getSkillGroups = (projectTechnologies: string[][]) => {
+  const usage = new Map<string, number>();
+  projectTechnologies.forEach((list) =>
+    new Set(list).forEach((tech) => usage.set(tech, (usage.get(tech) ?? 0) + 1)),
+  );
+  return groupTechnologies(Array.from(usage.keys())).map((group) => ({
+    ...group,
+    items: [...group.items].sort((a, b) => (usage.get(b) ?? 0) - (usage.get(a) ?? 0) || a.localeCompare(b)),
+    usage,
+  }));
+};

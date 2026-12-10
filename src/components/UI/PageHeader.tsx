@@ -1,34 +1,69 @@
+/**
+ * Encabezado de página: título grande con entrada letra a letra, descripción y acciones opcionales.
+ * El título conserva su texto accesible completo (las letras animadas son aria-hidden).
+ */
+
 import React from 'react';
-import { useScrollAnimation } from '../../hooks';
 
 interface PageHeaderProps {
   title: string;
-  subtitle: string;
-  description?: string;
+  description?: React.ReactNode;
+  /** Contenido a la derecha del título en pantallas anchas (p. ej. un contador) */
+  aside?: React.ReactNode;
+  children?: React.ReactNode;
 }
 
-/** Encabezado común de las páginas internas */
-const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, description }) => {
-  const [ref, isVisible] = useScrollAnimation<HTMLElement>();
+/** Texto partido en letras que entran en cascada. Úsalo dentro de un elemento con aria-label. */
+export const SplitChars: React.FC<{ text: string; delay?: number; step?: number }> = ({ text, delay = 0, step = 28 }) => (
+  <span aria-hidden="true">
+    {text.split(' ').map((word, w, words) => {
+      const offset = words.slice(0, w).join(' ').length + (w > 0 ? 1 : 0);
+      return (
+        <React.Fragment key={`${word}-${w}`}>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from(word).map((char, i) => (
+              <span
+                key={i}
+                className="inline-block animate-char-in"
+                style={{ animationDelay: `${delay + (offset + i) * step}ms` }}
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+          {w < words.length - 1 && ' '}
+        </React.Fragment>
+      );
+    })}
+  </span>
+);
 
-  return (
-    <section
-      ref={ref}
-      className={`mx-4 my-8 px-6 py-16 sm:px-12 md:py-24 bg-gradient-card-dark backdrop-blur-xl border border-border-light rounded-xl text-center shadow-2xl transition-all duration-700 ease-out ${isVisible ? 'animate-fade-in' : 'opacity-0 translate-y-8'}`}
-    >
-      <div className="max-w-4xl mx-auto space-y-6">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight animate-slide-up">{title}</h1>
-        <p className="text-xl text-text-accent font-medium animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          {subtitle}
-        </p>
+const PageHeader: React.FC<PageHeaderProps> = ({ title, description, aside, children }) => (
+  <header className="container-page pb-10 pt-12 sm:pt-16">
+    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-3xl">
+        <h1 aria-label={title} className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <SplitChars text={title} />
+        </h1>
+        <span className="mt-4 block h-1 w-16 rounded-full bg-accent animate-enter" style={{ animationDelay: '200ms' }} aria-hidden="true" />
         {description && (
-          <p className="text-lg text-text-secondary leading-relaxed max-w-3xl mx-auto animate-scale-in" style={{ animationDelay: '0.4s' }}>
+          <p className="mt-5 max-w-2xl text-base text-ink-soft animate-enter sm:text-lg" style={{ animationDelay: '250ms' }}>
             {description}
           </p>
         )}
       </div>
-    </section>
-  );
-};
+      {aside && (
+        <div className="animate-enter" style={{ animationDelay: '350ms' }}>
+          {aside}
+        </div>
+      )}
+    </div>
+    {children && (
+      <div className="mt-8 animate-enter" style={{ animationDelay: '400ms' }}>
+        {children}
+      </div>
+    )}
+  </header>
+);
 
 export default PageHeader;

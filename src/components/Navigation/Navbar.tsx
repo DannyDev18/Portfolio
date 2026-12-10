@@ -1,207 +1,150 @@
 /**
- * Barra de navegación principal
- *
- * - Se oculta al hacer scroll hacia abajo y reaparece al subir.
- * - Menú móvil tipo drawer con overlay, cierre con Escape y foco inicial.
- *   El overlay y el drawer se renderizan fuera del <header>: el header usa
- *   transform/backdrop-filter, que convierte a sus hijos `fixed` en relativos a él.
+ * Barra de navegación flotante. Transparente arriba del todo; al hacer scroll se
+ * convierte en una píldora con fondo. Incluye el cambio de tema claro/oscuro.
+ * En pantallas pequeñas los enlaces se abren en un panel (Escape, navegar o pulsar fuera lo cierra).
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { FiChevronRight } from 'react-icons/fi';
-import { useScrollDirection } from '../../hooks';
+import { NavLink, useLocation } from 'react-router';
+import { FiDownload, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { NAVIGATION_ITEMS, PERSONAL_INFO } from '../../constants';
+import { useTheme } from '../../hooks/useTheme';
+
+const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `rounded-full px-3 py-1.5 text-sm transition-colors ${
+    isActive ? 'bg-accent-soft font-medium text-accent' : 'text-ink-soft hover:bg-raised hover:text-ink'
+  }`;
+
+export const ThemeToggle: React.FC = () => {
+  const { theme, toggle } = useTheme();
+  const dark = theme === 'dark';
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="grid h-9 w-9 place-items-center rounded-full text-ink-soft transition-colors hover:bg-raised hover:text-ink"
+      aria-label={dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+      title={dark ? 'Tema claro' : 'Tema oscuro'}
+    >
+      {dark ? <FiSun className="h-[18px] w-[18px]" aria-hidden="true" /> : <FiMoon className="h-[18px] w-[18px]" aria-hidden="true" />}
+    </button>
+  );
+};
 
 const Navbar: React.FC = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
-  const scrollDirection = useScrollDirection();
-  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Cerrar el menú al cambiar de ruta
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
     };
+    document.addEventListener('keydown', onKey);
+    panelRef.current?.querySelector('a')?.focus();
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
-    document.addEventListener('keydown', handleEscape);
-    document.body.style.overflow = 'hidden';
-    firstMobileLinkRef.current?.focus();
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
-
-  const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
-
-  const isHidden = scrollDirection === 'down' && isScrolled && !isMobileMenuOpen;
+  const solid = scrolled || open;
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 border-b border-white/10 backdrop-blur-xl transition-all duration-300
-          ${isScrolled ? 'bg-black/95 shadow-2xl' : 'bg-black/80'}
-          ${isHidden ? '-translate-y-full' : 'translate-y-0'}
-        `}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link
-              to="/"
-              className="flex items-center gap-3 no-underline transition-transform duration-300 hover:-translate-y-0.5 p-2 rounded-lg"
-              aria-label="Ir al inicio"
-            >
-              <span className="font-mono text-xl font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
-                {'{DM}'}
-              </span>
-              <span className="text-lg font-semibold text-white">{PERSONAL_INFO.name}</span>
-            </Link>
-
-            {/* Navegación escritorio */}
-            <nav className="hidden xl:block" aria-label="Navegación principal">
-              <ul className="flex items-center gap-1">
-                {NAVIGATION_ITEMS.map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      to={item.path}
-                      aria-current={isActive(item.path) ? 'page' : undefined}
-                      className={`relative flex items-center px-4 py-3 text-base font-medium rounded-lg transition-all duration-300 group
-                        ${isActive(item.path) ? 'text-white bg-white/10' : 'text-white/70 hover:text-white hover:bg-white/5'}
-                      `}
-                    >
-                      {item.label}
-                      <span
-                        className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-gradient-to-r from-white to-white/60 rounded-full transition-all duration-300
-                          ${isActive(item.path) ? 'w-4/5' : 'w-0 group-hover:w-4/5'}
-                        `}
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <a
-              href={PERSONAL_INFO.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-white/10 to-white/5 text-white font-semibold text-sm rounded-full border border-white/20 transition-all duration-300 hover:bg-white/20 hover:-translate-y-1 hover:shadow-2xl group"
-            >
-              Conectemos
-              <FiChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-            </a>
-
-            {/* Botón menú móvil */}
-            <button
-              type="button"
-              className={`xl:hidden relative flex flex-col items-center justify-center w-11 h-11 border border-white/10 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-white/20 active:scale-95 z-[80]
-                ${isMobileMenuOpen ? 'bg-white/15' : 'bg-white/5'}
-              `}
-              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-menu"
-            >
-              <span className={`block w-5 h-0.5 bg-white transition-all duration-300 rounded-full ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : 'mb-1.5'}`} />
-              <span className={`block w-5 h-0.5 bg-white transition-all duration-300 rounded-full ${isMobileMenuOpen ? 'opacity-0' : 'mb-1.5'}`} />
-              <span className={`block w-5 h-0.5 bg-white transition-all duration-300 rounded-full ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Overlay móvil */}
-      {isMobileMenuOpen && (
-        <div
-          className="xl:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[60]"
-          onClick={() => setIsMobileMenuOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Drawer móvil */}
+    <header className="sticky top-0 z-40 px-3 pt-3">
       <div
-        id="mobile-menu"
-        className={`xl:hidden fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-gradient-to-b from-black/95 to-gray-900/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl transition-transform duration-300 ease-out z-[70] overflow-y-auto ${
-          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full invisible'
+        className={`mx-auto flex h-14 max-w-page items-center justify-between gap-4 rounded-full px-3 transition-[background-color,box-shadow,border-color] duration-300 sm:px-4 ${
+          solid ? 'border border-line bg-surface/85 shadow-raised backdrop-blur-md' : 'border border-transparent'
         }`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menú de navegación"
       >
-        <nav className="flex flex-col justify-between min-h-full p-6 pt-20" aria-label="Navegación móvil">
-          <ul className="space-y-2 mb-12">
-            {NAVIGATION_ITEMS.map((item, index) => (
+        <NavLink to="/" className="flex items-center gap-2.5 font-semibold text-ink" aria-label="Daniel Moyolema, inicio">
+          <span
+            className="grid h-8 w-8 place-items-center rounded-lg border border-accent/40 font-mono text-[12px] font-medium text-accent"
+            aria-hidden="true"
+          >
+            DM
+          </span>
+          <span className="hidden text-[15px] font-bold sm:inline">{PERSONAL_INFO.name}</span>
+        </NavLink>
+
+        <nav className="hidden lg:block" aria-label="Navegación principal">
+          <ul className="flex items-center gap-1">
+            {NAVIGATION_ITEMS.map((item) => (
               <li key={item.id}>
-                <Link
-                  ref={index === 0 ? firstMobileLinkRef : undefined}
-                  to={item.path}
-                  aria-current={isActive(item.path) ? 'page' : undefined}
-                  className={`flex items-center justify-between px-6 py-4 text-lg font-medium rounded-xl transition-all duration-300
-                    ${isActive(item.path)
-                      ? 'text-white bg-white/15 border border-white/20'
-                      : 'text-white/80 hover:text-white hover:bg-white/10 hover:translate-x-2'}
-                  `}
-                >
+                <NavLink to={item.path} end={item.path === '/'} className={desktopLinkClass}>
                   {item.label}
-                  {isActive(item.path) && <span className="w-1.5 h-1.5 bg-white rounded-full" aria-hidden="true" />}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
-
-          <div className="border-t border-white/10 pt-6">
-            <a
-              href={PERSONAL_INFO.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center px-6 py-4 mb-6 bg-gradient-to-r from-white/10 to-white/5 text-white font-semibold rounded-xl border border-white/20 transition-all duration-300 hover:bg-white/20"
-            >
-              Conectemos
-            </a>
-            <div className="flex justify-center gap-4">
-              <a
-                href={PERSONAL_INFO.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 text-white/80 border border-white/10 rounded-xl transition-all duration-300 hover:text-white hover:border-white/30 hover:-translate-y-1"
-                aria-label="Perfil de GitHub"
-              >
-                <FaGithub size={20} />
-              </a>
-              <a
-                href={PERSONAL_INFO.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 text-white/80 border border-white/10 rounded-xl transition-all duration-300 hover:text-white hover:border-white/30 hover:-translate-y-1"
-                aria-label="Perfil de LinkedIn"
-              >
-                <FaLinkedin size={20} />
-              </a>
-            </div>
-          </div>
         </nav>
+
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <a
+            href={PERSONAL_INFO.resume}
+            download={PERSONAL_INFO.resumeFilename}
+            className="btn-primary ml-1 hidden px-4 py-2 sm:inline-flex"
+          >
+            <FiDownload aria-hidden="true" /> CV
+          </a>
+          <button
+            type="button"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink-soft hover:bg-raised hover:text-ink lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <FiX className="h-5 w-5" aria-hidden="true" /> : <FiMenu className="h-5 w-5" aria-hidden="true" />}
+            <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span>
+          </button>
+        </div>
       </div>
-    </>
+
+      {open && (
+        <>
+          <div className="fixed inset-0 z-30 bg-ink/30 lg:hidden" onClick={() => setOpen(false)} aria-hidden="true" />
+          <div
+            id="mobile-menu"
+            ref={panelRef}
+            className="absolute inset-x-3 top-[4.75rem] z-40 rounded-3xl border border-line bg-surface p-2 shadow-dialog animate-dialog-in lg:hidden"
+          >
+            <nav aria-label="Navegación móvil">
+              <ul>
+                {NAVIGATION_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <NavLink
+                      to={item.path}
+                      end={item.path === '/'}
+                      className={({ isActive }) =>
+                        `block rounded-2xl px-4 py-3 font-display text-lg font-semibold ${
+                          isActive ? 'bg-accent-soft text-accent' : 'text-ink hover:bg-raised'
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+                <li className="p-2 sm:hidden">
+                  <a href={PERSONAL_INFO.resume} download={PERSONAL_INFO.resumeFilename} className="btn-primary w-full">
+                    <FiDownload aria-hidden="true" /> Descargar CV
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </>
+      )}
+    </header>
   );
 };
 

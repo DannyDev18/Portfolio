@@ -12,7 +12,8 @@ import Navbar from './components/Navigation/Navbar';
 import Footer from './components/Footer/Footer';
 import LoadingSpinner from './components/UI/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
-import WhatsAppButton from './components/WhatsAppButton';
+import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
+import { useRevealObserver } from './hooks/motion';
 
 const Home = React.lazy(() => import('./pages/Home/Home'));
 const About = React.lazy(() => import('./pages/About/About'));
@@ -34,36 +35,45 @@ const ScrollToTop: React.FC = () => {
 };
 
 const PageFallback: React.FC = () => (
-  <div className="min-h-screen flex items-center justify-center">
+  <div className="container-page flex min-h-[60vh] items-center">
     <LoadingSpinner />
   </div>
 );
 
-export const AppRoutes: React.FC = () => (
-  <div className="app">
-    <ScrollToTop />
-    <Navbar />
+export const AppRoutes: React.FC = () => {
+  useRevealObserver();
+  return (
+    <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
+      <a
+        href="#contenido"
+        className="btn-primary sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50"
+      >
+        Saltar al contenido
+      </a>
+      <Navbar />
 
-    <main className="main-content">
-      <ErrorBoundary>
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/certifications" element={<Certifications />} />
-            <Route path="/hackathons" element={<Hackathons />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </ErrorBoundary>
-    </main>
+      <main id="contenido" className="flex-1 scroll-mt-24">
+        <ErrorBoundary>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/certifications" element={<Certifications />} />
+              <Route path="/hackathons" element={<Hackathons />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+      </main>
 
-    <Footer />
-    <WhatsAppButton />
-  </div>
-);
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
 
 const App: React.FC = () => (
   <Router>

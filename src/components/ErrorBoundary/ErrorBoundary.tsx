@@ -90,73 +90,39 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       }
 
       // Default error UI
+      const reportUrl = PERSONAL_INFO.email
+        ? `mailto:${PERSONAL_INFO.email}`
+        : WHATSAPP_CONFIG.url('Hola Daniel, encontré un error en tu portafolio.');
+
       return (
-        <div className="min-h-screen flex items-center justify-center bg-black bg-gradient-dark p-4">
-          <div className="max-w-md w-full bg-gradient-card-dark backdrop-blur-xl border border-border-light rounded-xl p-8 text-center shadow-2xl">
-            <div className="mb-6 flex justify-center">
-              <svg 
-                width="64" 
-                height="64" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor"
-                className="text-red-500"
-              >
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
-            </div>
-            
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              ¡Ups! Algo salió mal
-            </h2>
-            
-            <p className="text-text-secondary leading-relaxed mb-6">
-              Lo sentimos, ocurrió un error inesperado al cargar esta página.
-            </p>
+        <div className="container-page py-20 sm:py-28">
+          <p className="text-sm text-ink-muted">Error inesperado</p>
+          <h1 className="mt-2 text-3xl font-semibold">Esta página no se pudo cargar</h1>
+          <p className="mt-3 max-w-xl text-base text-ink-soft">
+            Vuelve a intentarlo. Si sigue fallando, recarga la página o{' '}
+            <a href={reportUrl} target="_blank" rel="noopener noreferrer" className="link">
+              avísame del error
+            </a>
+            .
+          </p>
 
-            {/* Show error details in development */}
-            {process.env.NODE_ENV === 'development' && this.state.error && (
-              <details className="text-left mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
-                <summary className="cursor-pointer text-red-400 font-medium mb-2">Detalles del error (desarrollo)</summary>
-                <pre className="text-xs text-red-300 whitespace-pre-wrap overflow-auto max-h-32">
-                  {this.state.error.toString()}
-                  {this.state.errorInfo?.componentStack}
-                </pre>
-              </details>
-            )}
+          {process.env.NODE_ENV === 'development' && this.state.error && (
+            <details className="mt-6 max-w-2xl rounded-lg border border-line bg-surface p-4 text-sm">
+              <summary className="cursor-pointer font-medium">Detalles del error (solo en desarrollo)</summary>
+              <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap text-xs text-ink-soft">
+                {this.state.error.toString()}
+                {this.state.errorInfo?.componentStack}
+              </pre>
+            </details>
+          )}
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-6">
-              <button 
-                onClick={this.handleRetry}
-                className="flex-1 px-6 py-3 bg-accent-cyan text-gray-900 font-semibold rounded-xl hover:bg-accent-cyan/90 transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-accent-cyan/25"
-                type="button"
-              >
-                Reintentar
-              </button>
-              
-              <button 
-                onClick={this.handleReload}
-                className="flex-1 px-6 py-3 bg-transparent border-2 border-accent-cyan text-accent-cyan font-semibold rounded-xl hover:bg-accent-cyan hover:text-gray-900 transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-accent-cyan/25"
-                type="button"
-              >
-                Recargar página
-              </button>
-            </div>
-
-            <p className="text-sm text-text-secondary">
-              Si el problema persiste,{' '}
-              <a
-                href={PERSONAL_INFO.email ? `mailto:${PERSONAL_INFO.email}` : WHATSAPP_CONFIG.url('Hola Daniel, encontré un error en tu portafolio.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent-cyan hover:text-accent-cyan/80 transition-colors underline"
-              >
-                avísame
-              </a>
-              {' '}o intenta actualizar el navegador.
-            </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <button type="button" onClick={this.handleRetry} className="btn-primary">
+              Reintentar
+            </button>
+            <button type="button" onClick={this.handleReload} className="btn-secondary">
+              Recargar página
+            </button>
           </div>
         </div>
       );
