@@ -10,6 +10,7 @@ import { useScrollAnimation } from '../../../hooks';
 import { PROJECTS } from '../../../constants';
 import { Project } from '../../../types';
 import { formatDate, getStaggerDelay } from '../../../utils';
+import TechStack from '../../../components/UI/TechStack';
 
 const FeaturedProjects: React.FC = () => {
   const [sectionRef, isVisible] = useScrollAnimation<HTMLElement>();
@@ -80,18 +81,24 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, isVisible }) 
 
       <p className="text-text-secondary leading-relaxed">{project.shortDescription}</p>
 
-      <div className="flex flex-wrap gap-2">
-        {project.tags.slice(0, 4).map((tag) => (
-          <span key={tag} className="px-3 py-1 bg-bg-glass border border-border-light text-xs font-medium text-text-accent rounded-full">
+      {project.role && (
+        <p className="text-sm text-text-secondary">
+          <span className="font-semibold text-white">Mi rol:</span> {project.role}
+        </p>
+      )}
+
+      <TechStack technologies={project.technologies} variant="areas" />
+
+      <ul className="flex flex-wrap gap-2" aria-label="Tecnologías principales">
+        {project.tags.slice(0, 5).map((tag) => (
+          <li
+            key={tag}
+            className="px-2 py-1 text-xs font-medium text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-full"
+          >
             {tag}
-          </span>
+          </li>
         ))}
-        {project.tags.length > 4 && (
-          <span className="px-3 py-1 bg-accent-cyan/10 border border-accent-cyan/30 text-xs font-medium text-accent-cyan rounded-full">
-            +{project.tags.length - 4}
-          </span>
-        )}
-      </div>
+      </ul>
 
       <div className="flex flex-wrap gap-3 pt-2 mt-auto">
         {project.liveUrl && (

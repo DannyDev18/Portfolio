@@ -2,7 +2,8 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from './App';
-import { CERTIFICATIONS, NAVIGATION_ITEMS } from './constants';
+import { CERTIFICATIONS, HACKATHONS, NAVIGATION_ITEMS, PROJECTS, TECH_AREA_BY_NAME } from './constants';
+import { groupTechnologies } from './components/UI/TechStack';
 
 // Testing Library no consulta <head>: las etiquetas SEO se leen directamente del DOM
 /* eslint-disable testing-library/no-node-access */
@@ -43,4 +44,31 @@ test('una ruta inexistente muestra la página 404', async () => {
   expect(await screen.findByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument();
   expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
   expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+});
+
+test('la página de hackatones lista cada concurso con su proyecto', async () => {
+  renderAt('/hackathons');
+  expect(await screen.findByRole('heading', { level: 1, name: /Hackatones/ })).toBeInTheDocument();
+  expect(document.title).toBe('Hackatones | Daniel Moyolema');
+  HACKATHONS.forEach((hackathon) => {
+    expect(screen.getByRole('heading', { level: 2, name: hackathon.project.title })).toBeInTheDocument();
+  });
+});
+
+test('las tecnologías se agrupan por área y las desconocidas van a "Otras"', () => {
+  const groups = groupTechnologies(['React', 'FastAPI', 'LightGBM', 'ETL', 'PostgreSQL', 'TecnologiaInventada']);
+  expect(groups.map((group) => group.label)).toEqual([
+    'Frontend',
+    'Backend',
+    'Datos y BI',
+    'IA y Machine Learning',
+    'Bases de datos',
+    'Otras',
+  ]);
+});
+
+test('todas las tecnologías de proyectos y hackatones tienen un área asignada', () => {
+  const all = [...PROJECTS.flatMap((p) => p.technologies), ...HACKATHONS.flatMap((h) => h.project.technologies)];
+  const sinArea = all.filter((tech) => !TECH_AREA_BY_NAME.has(tech.toLowerCase()));
+  expect(sinArea).toEqual([]);
 });

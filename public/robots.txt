@@ -1,5 +1,0 @@
-# https://developers.google.com/search/docs/crawling-indexing/robots/intro
-User-agent: *
-Allow: /
-
-Sitemap: https://portfolio.dannydevec.me/sitemap.xml

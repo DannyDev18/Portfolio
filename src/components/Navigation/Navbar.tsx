@@ -77,7 +77,7 @@ const Navbar: React.FC = () => {
             </Link>
 
             {/* Navegación escritorio */}
-            <nav className="hidden lg:block" aria-label="Navegación principal">
+            <nav className="hidden xl:block" aria-label="Navegación principal">
               <ul className="flex items-center gap-1">
                 {NAVIGATION_ITEMS.map((item) => (
                   <li key={item.id}>
@@ -104,7 +104,7 @@ const Navbar: React.FC = () => {
               href={PERSONAL_INFO.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-white/10 to-white/5 text-white font-semibold text-sm rounded-full border border-white/20 transition-all duration-300 hover:bg-white/20 hover:-translate-y-1 hover:shadow-2xl group"
+              className="hidden xl:inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-white/10 to-white/5 text-white font-semibold text-sm rounded-full border border-white/20 transition-all duration-300 hover:bg-white/20 hover:-translate-y-1 hover:shadow-2xl group"
             >
               Conectemos
               <FiChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -113,7 +113,7 @@ const Navbar: React.FC = () => {
             {/* Botón menú móvil */}
             <button
               type="button"
-              className={`lg:hidden relative flex flex-col items-center justify-center w-11 h-11 border border-white/10 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-white/20 active:scale-95 z-[80]
+              className={`xl:hidden relative flex flex-col items-center justify-center w-11 h-11 border border-white/10 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-white/20 active:scale-95 z-[80]
                 ${isMobileMenuOpen ? 'bg-white/15' : 'bg-white/5'}
               `}
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -132,7 +132,7 @@ const Navbar: React.FC = () => {
       {/* Overlay móvil */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[60]"
+          className="xl:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[60]"
           onClick={() => setIsMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -141,7 +141,7 @@ const Navbar: React.FC = () => {
       {/* Drawer móvil */}
       <div
         id="mobile-menu"
-        className={`lg:hidden fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-gradient-to-b from-black/95 to-gray-900/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl transition-transform duration-300 ease-out z-[70] overflow-y-auto ${
+        className={`xl:hidden fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-gradient-to-b from-black/95 to-gray-900/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl transition-transform duration-300 ease-out z-[70] overflow-y-auto ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full invisible'
         }`}
         role="dialog"

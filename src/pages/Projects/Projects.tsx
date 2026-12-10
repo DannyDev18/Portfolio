@@ -7,11 +7,12 @@ import React, { useMemo, useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import { FiExternalLink, FiGrid, FiList, FiLock, FiSearch, FiX } from 'react-icons/fi';
 import { useSeo, useScrollAnimation } from '../../hooks';
-import { PORTFOLIO_STATS, PROJECT_CATEGORY_LABELS, PROJECTS, TECHNOLOGIES } from '../../constants';
+import { PORTFOLIO_STATS, PROJECT_CATEGORY_LABELS, PROJECTS } from '../../constants';
 import { Project, ProjectCategory } from '../../types';
 import { dateSortKey, formatDate } from '../../utils';
 import PageHeader from '../../components/UI/PageHeader';
 import CallToAction from '../../components/UI/CallToAction';
+import TechStack from '../../components/UI/TechStack';
 
 type ViewMode = 'grid' | 'list';
 type SortOption = 'date' | 'title' | 'featured';
@@ -34,7 +35,6 @@ const DEFAULT_FILTERS: ProjectFilters = {
 const inputClass =
   'w-full px-4 py-3 border border-white/10 rounded-lg text-base bg-white/5 backdrop-blur-sm text-white transition-all duration-300 focus:outline-none focus:border-white/30 focus:shadow-input';
 
-const techIconByName = new Map(TECHNOLOGIES.map((tech) => [tech.name.toLowerCase(), tech.icon]));
 
 const Projects: React.FC = () => {
   useSeo('/projects');
@@ -342,6 +342,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, viewMode, index }) =
 
         <p className="text-text-secondary leading-relaxed line-clamp-3">{project.description}</p>
 
+        {project.role && (
+          <p className="text-sm text-text-secondary">
+            <span className="font-semibold text-white">Mi rol:</span> {project.role}
+          </p>
+        )}
+
         {project.features && project.features.length > 0 && (
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-white">Características clave:</h4>
@@ -359,20 +365,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, viewMode, index }) =
           </div>
         )}
 
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech) => {
-            const icon = techIconByName.get(tech.toLowerCase());
-            return (
-              <span
-                key={tech}
-                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-full"
-              >
-                {icon && <img src={icon} alt="" className="w-3 h-3 object-contain" />}
-                {tech}
-              </span>
-            );
-          })}
-        </div>
+        <TechStack technologies={project.technologies} />
 
         <div className="flex flex-wrap gap-3 mt-auto pt-4">
           {project.liveUrl && (

@@ -47,15 +47,18 @@ src/
   assets/         imágenes (WebP) y documentos PDF (CV y certificados)
   components/     Navbar, Footer, ErrorBoundary, WhatsAppButton y UI compartida
   config/         env.ts (variables de entorno) y seo.json (metadatos por ruta)
-  constants/      datos del portafolio: proyectos, tecnologías, certificaciones
+  constants/      datos del portafolio: proyectos, hackatones, tecnologías, certificaciones
   hooks/          useSeo, useScrollAnimation, useTypingAnimation, useScrollDirection
-  pages/          Home, About, Projects, Certifications, Contact, NotFound
+  pages/          Home, About, Projects, Certifications, Hackathons, Contact, NotFound
 scripts/
   generate-seo.js   antes del build: sitemap.xml y robots.txt
   prerender-meta.js después del build: HTML por ruta y 404.html
 ```
 
-Para **agregar un proyecto o certificación**, edita `src/constants/index.ts`.
+Para **agregar un proyecto, hackatón o certificación**, edita `src/constants/index.ts`.
+Las tecnologías de cada tarjeta se agrupan por área (Frontend, Backend, Datos y BI, IA y
+Machine Learning...) según `TECH_AREA_BY_NAME`; si usas una tecnología nueva, agrégala ahí
+(un test avisa si alguna queda sin área). En proyectos de equipo, `role` indica qué hiciste.
 Para **agregar una página**, crea el componente, regístralo en `src/App.tsx` y en
 `NAVIGATION_ITEMS`, y añade su ruta en `src/config/seo.json` (de lo contrario Netlify
 devolverá 404 al entrar directamente a esa URL).

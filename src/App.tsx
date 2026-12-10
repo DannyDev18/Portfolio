@@ -18,6 +18,7 @@ const Home = React.lazy(() => import('./pages/Home/Home'));
 const About = React.lazy(() => import('./pages/About/About'));
 const Projects = React.lazy(() => import('./pages/Projects/Projects'));
 const Certifications = React.lazy(() => import('./pages/Certifications/Certifications'));
+const Hackathons = React.lazy(() => import('./pages/Hackathons/Hackathons'));
 const Contact = React.lazy(() => import('./pages/Contact/Contact'));
 const NotFound = React.lazy(() => import('./pages/NotFound/NotFound'));
 
@@ -51,6 +52,7 @@ export const AppRoutes: React.FC = () => (
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/certifications" element={<Certifications />} />
+            <Route path="/hackathons" element={<Hackathons />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

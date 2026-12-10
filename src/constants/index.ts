@@ -2,7 +2,7 @@
  * Datos estáticos y configuración del portafolio
  */
 
-import { Certification, NavItem, Project, Technology } from '../types';
+import { Certification, Hackathon, NavItem, Project, TechArea, Technology } from '../types';
 import { ENV } from '../config/env';
 
 // Iconos de tecnologías
@@ -29,6 +29,18 @@ import hospitalImage from '../assets/images/ProjectoFarmacia.webp';
 import portfolioImage from '../assets/images/portafolio.webp';
 import grillBackendImage from '../assets/images/backend_grill.webp';
 import grillFrontendImage from '../assets/images/grill_frontend.webp';
+import cuadreImage from '../assets/images/cuadre.webp';
+import biPlatformImage from '../assets/images/bi-platform.webp';
+import chatbotImage from '../assets/images/whatsapp-chatbot.webp';
+import xmlGeneratorImage from '../assets/images/sri-xml-generator.webp';
+import virtualFittingImage from '../assets/images/virtual-fitting.webp';
+import cttApiImage from '../assets/images/ctt-api.webp';
+import gadsImage from '../assets/images/gads-backend.webp';
+import footballAiImage from '../assets/images/football-ai.webp';
+import pharmacyImage from '../assets/images/pharmacy-billing.webp';
+import cleaniqImage from '../assets/images/hackathon-cleaniq.webp';
+import cttHackathonImage from '../assets/images/hackathon-ctt.webp';
+import odooTraccarImage from '../assets/images/odoo-traccar.webp';
 
 // Documentos
 import resumePDF from '../assets/documents/CV_Daniel Moyolema.pdf';
@@ -82,6 +94,7 @@ export const NAVIGATION_ITEMS: NavItem[] = [
   { id: 'about', label: 'Sobre mí', path: '/about' },
   { id: 'projects', label: 'Proyectos', path: '/projects' },
   { id: 'certifications', label: 'Certificaciones', path: '/certifications' },
+  { id: 'hackathons', label: 'Hackatones', path: '/hackathons' },
   { id: 'contact', label: 'Contacto', path: '/contact' },
 ];
 
@@ -117,13 +130,259 @@ export const TECHNOLOGIES: Technology[] = [
 ];
 
 // Proyectos
+// Áreas para agrupar las tecnologías en las tarjetas (en el orden en que se muestran)
+export const TECH_AREA_LABELS: Record<TechArea, string> = {
+  frontend: 'Frontend',
+  backend: 'Backend',
+  data: 'Datos y BI',
+  ml: 'IA y Machine Learning',
+  database: 'Bases de datos',
+  mobile: 'Móvil',
+  desktop: 'Escritorio',
+  devops: 'DevOps',
+  integrations: 'Integraciones',
+  game: 'Videojuegos',
+};
+
+const TECH_AREA_ENTRIES: Record<TechArea, string[]> = {
+  frontend: [
+    'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind CSS',
+    'TanStack Query', 'React Hook Form', 'Zod', 'Axios', 'Leaflet',
+  ],
+  backend: [
+    'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'SQLModel', 'Alembic', 'NestJS', 'Prisma', 'JWT',
+    'C#', 'ASP.NET Core', 'Entity Framework', 'LINQ', '.NET Aspire', 'Odoo', 'OR-Tools',
+    'ReportLab', 'lxml', 'cryptography', 'pyodbc',
+  ],
+  data: ['ETL', 'Data Warehouse', 'pandas', 'NumPy', 'Recharts', 'Streamlit'],
+  ml: ['scikit-learn', 'LightGBM', 'CatBoost', 'XGBoost', 'LLM', 'Ollama', 'OpenAI API', 'pgvector'],
+  database: ['PostgreSQL', 'SQL Server', 'MongoDB', 'Redis', 'Supabase'],
+  mobile: ['Flutter'],
+  desktop: ['Windows Forms'],
+  devops: ['Docker', 'GitHub Actions', 'Git'],
+  integrations: ['WhatsApp Cloud API', 'whatsapp-web.js', 'Telegram API', 'Google OAuth', 'Cloudinary', 'Traccar'],
+  game: ['Godot', 'GDScript'],
+};
+
+/** Área de cada tecnología (las que no figuran se muestran como "Otras") */
+export const TECH_AREA_BY_NAME: ReadonlyMap<string, TechArea> = new Map(
+  (Object.entries(TECH_AREA_ENTRIES) as [TechArea, string[]][]).flatMap(([area, names]) =>
+    names.map((name) => [name.toLowerCase(), area] as [string, TechArea]),
+  ),
+);
+
 export const PROJECT_CATEGORY_LABELS = {
   web: 'Aplicaciones web',
   backend: 'Backend / APIs',
+  ai: 'IA y datos',
+  desktop: 'Escritorio',
   game: 'Videojuegos',
 } as const;
 
+/*
+ * Los proyectos hechos para empresas reales se describen de forma anónima
+ * (sin nombre del cliente ni datos internos) y con repositorio privado.
+ */
 export const PROJECTS: Project[] = [
+  {
+    id: 'odoo-traccar-logistics',
+    title: 'Odoo + Traccar: logística con GPS, ETL y Machine Learning',
+    description:
+      'Sistema de gestión de entregas que integra Odoo 16 (ventas, facturación y despacho) con Traccar para el seguimiento GPS de los vehículos, optimización de rutas y un portal móvil para conductores. Un ETL lleva los datos operativos a un Data Warehouse dimensional en PostgreSQL, sobre el que trabajan un panel de BI y los modelos de Machine Learning de predicción de demanda y de destinos de viaje. Proyecto académico en equipo.',
+    shortDescription: 'Entregas con Odoo y GPS Traccar, con ETL a un Data Warehouse, BI y modelos de Machine Learning.',
+    image: odooTraccarImage,
+    category: 'ai',
+    role: 'Análisis de datos (ETL y Machine Learning) y parte del backend',
+    tags: ['ETL', 'Machine Learning', 'Odoo', 'FastAPI', 'PostgreSQL'],
+    technologies: [
+      'Python', 'FastAPI', 'Odoo', 'Traccar', 'OR-Tools', 'OpenAI API',
+      'ETL', 'Data Warehouse', 'Streamlit', 'pandas',
+      'scikit-learn', 'LightGBM', 'NumPy',
+      'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Leaflet', 'Recharts',
+      'PostgreSQL', 'Docker',
+    ],
+    features: [
+      'ETL incremental Odoo + Traccar → staging → Data Warehouse con modelo dimensional, marcas de agua y registro de rechazos',
+      'Pronóstico de demanda por producto y zona con LightGBM (Tweedie) sobre celdas H3, comparado contra 24 modelos y baselines',
+      'Clasificador del destino probable de cada viaje con validación temporal y métricas (accuracy, F1, matriz de confusión)',
+      'Panel de BI con Streamlit y consultas OLAP sobre el Data Warehouse',
+      'Servicio de optimización de rutas con OR-Tools y asistente de IA para el administrador',
+      'Módulos de Odoo para entregas, despacho, tablero e integración con Traccar',
+    ],
+    githubUrl: 'https://github.com/itzsebas121/odoo-traccar-logistica',
+    featured: true,
+    completedDate: '2026-11',
+  },
+  {
+    id: 'cuadre-bank-reconciliation',
+    title: 'Cuadre: conciliación bancaria',
+    description:
+      'Plataforma multiempresa que concilia estados de cuenta bancarios de Ecuador contra el ERP de la empresa. Un agente de Windows se conecta al ERP por ODBC con un catálogo cerrado de operaciones de solo lectura y siempre inicia la conexión hacia el servidor, por lo que el ERP no queda expuesto. Todo corre en infraestructura propia, sin servicios externos, e incluye una app móvil.',
+    shortDescription: 'Conciliación bancaria multiempresa conectada al ERP, con web, app móvil y agente ODBC.',
+    image: cuadreImage,
+    category: 'web',
+    tags: ['React', 'FastAPI', 'PostgreSQL', 'Flutter', 'Docker'],
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Recharts', 'FastAPI', 'Python', 'PostgreSQL', 'Flutter', 'Docker'],
+    features: [
+      'Lectura de estados de cuenta de varios bancos ecuatorianos con parsers dedicados',
+      'Motor de conciliación independiente del framework web',
+      'Agente Windows (pyodbc + PyInstaller) que se ejecuta como servicio y solo lee el ERP',
+      'Autenticación propia con Argon2id, sesiones rotativas y doble factor (TOTP)',
+      'Interfaz mobile-first con React y app móvil en Flutter',
+      'Despliegue con Docker, respaldos y procedimiento de reversión documentados',
+    ],
+    isPrivate: true,
+    featured: true,
+    completedDate: '2026-11',
+  },
+  {
+    id: 'bi-platform',
+    title: 'Plataforma de Business Intelligence con Machine Learning',
+    description:
+      'Proyecto de tesis: plataforma de analítica de punta a punta para empresas con varias sucursales. Extrae datos del ERP en modo solo lectura, los carga en un data warehouse dimensional en PostgreSQL y entrena modelos de Machine Learning para predecir demanda, anticipar el abandono de clientes y segmentarlos. Los resultados se sirven con motores de decisión explicables y dashboards por rol.',
+    shortDescription: 'ETL, data warehouse, 3 modelos de ML y dashboards por rol para empresas multisucursal.',
+    image: biPlatformImage,
+    category: 'ai',
+    tags: ['Machine Learning', 'FastAPI', 'PostgreSQL', 'React', 'ETL'],
+    technologies: ['Python', 'LightGBM', 'CatBoost', 'scikit-learn', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Docker'],
+    features: [
+      'ETL desde el ERP de producción en modo solo lectura',
+      'Data warehouse dimensional en PostgreSQL 16',
+      'Predicción de demanda de bodega con LightGBM (Tweedie)',
+      'Riesgo de abandono de clientes con CatBoost y segmentación RFM con K-Means',
+      'Motores de decisión explicables: reabastecimiento, metas comerciales y cartera',
+      'API con JWT, control de acceso por rol y filtrado de filas por almacén y vendedor',
+      'Dashboards para gerencia, ventas, bodega y administración',
+    ],
+    isPrivate: true,
+    featured: true,
+    completedDate: '2026-11',
+  },
+  {
+    id: 'whatsapp-parts-chatbot',
+    title: 'Chatbot de WhatsApp con IA para repuestos automotrices',
+    description:
+      'Asistente de WhatsApp para una tienda de repuestos que responde consultas de disponibilidad, precio y compatibilidad desde varios números de la empresa. Entiende lenguaje informal ("algo para frenar un Aveo 2012"), busca en el catálogo real con búsqueda semántica y nunca inventa datos: todo precio o stock se verifica por código contra la base de datos antes de enviarse.',
+    shortDescription: 'Bot de WhatsApp con búsqueda semántica y respuestas verificadas contra el catálogo real.',
+    image: chatbotImage,
+    category: 'ai',
+    tags: ['IA', 'WhatsApp API', 'FastAPI', 'pgvector'],
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'WhatsApp Cloud API', 'Ollama', 'LLM', 'Docker'],
+    features: [
+      'Integración con la WhatsApp Cloud API oficial de Meta para varios números',
+      'Búsqueda semántica coloquial ↔ técnica con embeddings en pgvector',
+      'Verificación por código de cada dato comercial antes de responder',
+      'LLM intercambiable (Anthropic, OpenAI-compatible u Ollama local) con topes de costo',
+      'Cotizaciones editables y reserva de productos con revalidación',
+      'Sincronización con el ERP y despliegue con contenedores',
+    ],
+    isPrivate: true,
+    featured: true,
+    completedDate: '2026-11',
+  },
+  {
+    id: 'sri-xml-generator',
+    title: 'Generador de comprobantes electrónicos SRI',
+    description:
+      'Aplicación que genera, firma y envía comprobantes electrónicos al SRI de Ecuador a partir del ERP de la empresa. La conexión a la base de producción es estrictamente de solo lectura, con una protección que rechaza cualquier sentencia que no sea una consulta. Incluye panel web de administración, licencias por equipo y notificaciones automáticas.',
+    shortDescription: 'Facturación electrónica SRI desde el ERP: generación de XML, firma y envío.',
+    image: xmlGeneratorImage,
+    category: 'backend',
+    tags: ['Python', 'SRI', 'XML', 'ODBC', 'React'],
+    technologies: ['Python', 'pyodbc', 'lxml', 'cryptography', 'ReportLab', 'React', 'Vite', 'Telegram API'],
+    features: [
+      'Generación de XML de comprobantes según los esquemas del SRI',
+      'Firma electrónica con certificado .p12 y envío automático',
+      'Acceso de solo lectura al ERP protegido a nivel de código',
+      'Soporte multiempresa y perfiles por conexión ODBC',
+      'Panel web de administración y sistema de licencias',
+      'Reportes y alertas diarias por Telegram',
+    ],
+    isPrivate: true,
+    featured: true,
+    completedDate: '2026-10',
+  },
+  {
+    id: 'ai-virtual-fitting',
+    title: 'Probador virtual de ropa con IA',
+    description:
+      'MVP full-stack de un probador virtual: el usuario sube su foto y prueba prendas generadas con IA. Incluye un motor de recomendaciones ("Combina con"), carrito, panel de administración y un diseño de privacidad basado en la Ley Orgánica de Protección de Datos Personales de Ecuador.',
+    shortDescription: 'Prueba de ropa con IA, recomendaciones y privacidad conforme a la LOPDP.',
+    image: virtualFittingImage,
+    category: 'ai',
+    tags: ['Next.js', 'FastAPI', 'IA generativa', 'pgvector'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python', 'PostgreSQL', 'pgvector', 'Docker'],
+    features: [
+      'Prueba virtual de prendas con proveedores de IA intercambiables',
+      'Recomendaciones por armonía de color y similitud vectorial',
+      'Fotos cifradas en reposo (Fernet) y políticas de retención de datos',
+      'Seguridad con Argon2, JWT en cookies httpOnly y protección CSRF',
+      'Arquitectura en capas con patrón Repository e inyección de dependencias',
+      'Tema claro/oscuro y panel de administración',
+    ],
+    isPrivate: true,
+    featured: true,
+    completedDate: '2026-12',
+  },
+  {
+    id: 'ctt-courses-api',
+    title: 'API de cursos e inscripciones (CTT)',
+    description:
+      'API REST para la gestión de usuarios, cursos e inscripciones, con autenticación JWT, migraciones con Alembic, pruebas automatizadas y despliegue con Docker.',
+    shortDescription: 'API REST de cursos e inscripciones con FastAPI, SQLModel y PostgreSQL.',
+    image: cttApiImage,
+    category: 'backend',
+    tags: ['FastAPI', 'PostgreSQL', 'JWT', 'Docker'],
+    technologies: ['FastAPI', 'Python', 'SQLModel', 'PostgreSQL', 'Alembic', 'JWT', 'Docker'],
+    features: [
+      'Registro, inicio de sesión y perfil con JWT',
+      'Gestión completa de cursos e inscripciones',
+      'Migraciones de base de datos con Alembic',
+      'Pruebas automatizadas con pytest y cobertura',
+    ],
+    githubUrl: 'https://github.com/DannyDev18/Back-CTT',
+    featured: false,
+    completedDate: '2026-11',
+  },
+  {
+    id: 'gads-backend',
+    title: 'Backend de gobernanza y transparencia (GAD)',
+    description:
+      'API para la gestión de gobernanza, transparencia y seguimiento de proyectos de un gobierno autónomo descentralizado. Incluye autenticación, limitación de peticiones, carga de archivos, migraciones y documentación técnica completa.',
+    shortDescription: 'API de transparencia y seguimiento de proyectos con FastAPI y SQLAlchemy.',
+    image: gadsImage,
+    category: 'backend',
+    tags: ['FastAPI', 'SQLAlchemy', 'Alembic', 'Docker'],
+    technologies: ['FastAPI', 'Python', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'JWT', 'Docker'],
+    features: [
+      'Endpoints REST documentados para proyectos y transparencia',
+      'Autenticación JWT y limitación de peticiones (rate limiting)',
+      'Carga de archivos y migraciones con Alembic',
+      'Pruebas con pytest y despliegue con Docker',
+    ],
+    isPrivate: true,
+    featured: false,
+    completedDate: '2026-06',
+  },
+  {
+    id: 'football-ai',
+    title: 'Football AI: predicción de partidos',
+    description:
+      'Backend que predice resultados de partidos de fútbol con Machine Learning: ingesta de datos, ingeniería de características, entrenamiento de modelos y una API REST para consultar las predicciones.',
+    shortDescription: 'Predicción de resultados de fútbol con XGBoost y una API en FastAPI.',
+    image: footballAiImage,
+    category: 'ai',
+    tags: ['Machine Learning', 'XGBoost', 'FastAPI'],
+    technologies: ['Python', 'FastAPI', 'scikit-learn', 'XGBoost', 'pandas', 'PostgreSQL', 'Redis'],
+    features: [
+      'Pipeline de ingesta y procesamiento de datos',
+      'Ingeniería de características y entrenamiento de modelos',
+      'API REST para consultar predicciones',
+    ],
+    isPrivate: true,
+    featured: false,
+    completedDate: '2026-02',
+  },
   {
     id: 'grill-backend',
     title: 'Grill API: backend para restaurante',
@@ -147,7 +406,7 @@ export const PROJECTS: Project[] = [
       'Configuración con pydantic-settings y despliegue con Docker',
     ],
     githubUrl: 'https://github.com/DannyDev18/backend-grill',
-    featured: true,
+    featured: false,
     completedDate: '2025-12',
   },
   {
@@ -171,7 +430,7 @@ export const PROJECTS: Project[] = [
       'Componentes reutilizables y diseño responsivo',
     ],
     githubUrl: 'https://github.com/DannyDev18/Frontend-grill',
-    featured: true,
+    featured: false,
     completedDate: '2025-12',
   },
   {
@@ -192,7 +451,7 @@ export const PROJECTS: Project[] = [
       'Gestión de roles integrada con Identity',
     ],
     githubUrl: 'https://github.com/DannyDev18/ProjectFinal',
-    featured: true,
+    featured: false,
     completedDate: '2025-12',
   },
   {
@@ -217,23 +476,44 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'hospital-management',
-    title: 'Sistema de gestión hospitalaria',
+    title: 'Sistema de gestión hospitalaria distribuido',
     description:
-      'Sistema distribuido de gestión hospitalaria construido con ASP.NET Core MVC, diseñado para conectar varios centros médicos mediante microservicios. Incluye documentación de controladores, DTOs y configuración de Swagger.',
+      'Sistema de gestión hospitalaria construido con ASP.NET Core MVC que conecta varios centros médicos mediante microservicios. La administración es centralizada y cada hospital conserva sus datos localmente, aplicando técnicas de bases de datos distribuidas. Orquestado con .NET Aspire y Docker.',
     shortDescription: 'Gestión hospitalaria distribuida con microservicios en ASP.NET Core.',
     image: hospitalImage,
     category: 'backend',
-    tags: ['C#', 'ASP.NET Core', 'Microservicios', 'Docker', 'Swagger'],
-    technologies: ['C#', 'ASP.NET Core', 'SQL Server', 'Docker', 'JavaScript'],
+    tags: ['C#', 'ASP.NET Core', 'Microservicios', 'Docker'],
+    technologies: ['C#', 'ASP.NET Core', '.NET Aspire', 'Entity Framework', 'SQL Server', 'Docker', 'JavaScript'],
     features: [
-      'Controladores y DTOs documentados para operaciones CRUD',
-      'Configuración de Swagger/OpenAPI',
       'Arquitectura de microservicios entre centros médicos',
+      'Administración centralizada con almacenamiento local por hospital',
+      'Controladores y DTOs documentados con Swagger/OpenAPI',
+      'Orquestación con .NET Aspire y Docker Compose',
     ],
-    githubUrl: 'https://github.com/DannyDev18/Gestion-Farmacia',
+    isPrivate: true,
     featured: false,
     completedDate: '2025-04',
   },
+  {
+    id: 'pharmacy-billing',
+    title: 'Módulo de facturación para farmacia',
+    description:
+      'Aplicación de escritorio para gestionar clientes, productos y facturas de una farmacia, con cálculo automático de totales. Desarrollada en C# con Windows Forms y SQL Server siguiendo una arquitectura en n capas (presentación, negocio, datos y entidades).',
+    shortDescription: 'Facturación de escritorio en C# con arquitectura en n capas.',
+    image: pharmacyImage,
+    category: 'desktop',
+    tags: ['C#', 'Windows Forms', 'SQL Server'],
+    technologies: ['C#', 'Windows Forms', 'LINQ', 'SQL Server'],
+    features: [
+      'Gestión de clientes y productos',
+      'Facturación con cálculo automático del total',
+      'Arquitectura en n capas',
+    ],
+    githubUrl: 'https://github.com/DannyDev18/Gestion-Farmacia',
+    featured: false,
+    completedDate: '2025-05',
+  },
+
   {
     id: 'godot-game',
     title: 'Videojuego en Godot',
@@ -296,6 +576,54 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+// Hackatones y concursos
+export const HACKATHONS: Hackathon[] = [
+  {
+    id: 'expoclean-2026',
+    event: 'ExpoClean Hackathon 2026',
+    location: 'Quito, Ecuador',
+    date: '2026-10',
+    result: '5.º lugar',
+    role: 'Backend e implementación de IA',
+    teamSize: 5,
+    project: {
+      title: 'CleanIQ: cotizador inteligente para servicios de limpieza',
+      description:
+        'Plataforma que calcula cotizaciones y costos unitarios para empresas de limpieza según el tipo de espacio. El cliente conversa con un asistente de IA por texto o voz (también por WhatsApp), describe los lugares a limpiar y recibe una cotización estructurada con insumos, personal y precios calculados por el sistema.',
+      image: cleaniqImage,
+      technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'Prisma', 'PostgreSQL', 'pgvector', 'Supabase', 'OpenAI API', 'Docker'],
+      highlights: [
+        'API REST en NestJS con Prisma y documentación Swagger',
+        'Cotización conversacional con IA por texto y voz',
+        'Base de conocimiento con búsqueda semántica (RAG sobre pgvector)',
+        'Cálculos monetarios exactos en PostgreSQL',
+        'Autenticación y roles con Supabase Auth',
+      ],
+    },
+  },
+  {
+    id: 'ctt-fisei-uta-2026',
+    event: 'Hackathon CTT-FISEI UTA',
+    location: 'Universidad Técnica de Ambato, Ecuador',
+    date: '2026-10',
+    result: 'Participante',
+    role: 'Integrante del equipo de desarrollo',
+    project: {
+      title: 'Agente de IA para el catálogo de cursos CTT-FISEI',
+      description:
+        'Landing con los cursos de capacitación reales de la FISEI y un agente de IA, sin inicio de sesión, que resuelve dudas sobre cursos y tarifas y registra solicitudes de inscripción. El mismo agente atiende por WhatsApp, y el administrador gestiona cursos e inscripciones desde un panel protegido.',
+      image: cttHackathonImage,
+      technologies: ['Next.js', 'React', 'Tailwind CSS', 'FastAPI', 'Python', 'Supabase', 'Google OAuth', 'whatsapp-web.js'],
+      highlights: [
+        'Chat con IA sobre el catálogo real de cursos',
+        'Mismo agente disponible por WhatsApp',
+        'Panel de administración con Supabase Auth y Google OAuth',
+        'Importación de cursos por CSV',
+      ],
+    },
+  },
+];
+
 // Certificaciones (datos tomados de los PDF en src/assets/documents)
 export const CERTIFICATIONS: Certification[] = [
   {
@@ -338,4 +666,5 @@ export const PORTFOLIO_STATS = {
   projects: PROJECTS.length,
   technologies: TECHNOLOGIES.length,
   certifications: CERTIFICATIONS.length,
+  hackathons: HACKATHONS.length,
 } as const;

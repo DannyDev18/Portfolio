@@ -2,7 +2,7 @@
  * Tipos compartidos del portafolio
  */
 
-export type ProjectCategory = 'web' | 'backend' | 'game';
+export type ProjectCategory = 'web' | 'backend' | 'ai' | 'desktop' | 'game';
 
 export interface Project {
   id: string;
@@ -14,6 +14,8 @@ export interface Project {
   tags: string[];
   technologies: string[];
   features?: string[];
+  /** Qué hice yo, si fue un proyecto en equipo */
+  role?: string;
   /** URL de la demo desplegada */
   liveUrl?: string;
   /** URL del repositorio (omitir si es privado) */
@@ -50,6 +52,40 @@ export interface Certification {
   pdfUrl: string;
   pdfFilename: string;
 }
+
+export interface Hackathon {
+  id: string;
+  event: string;
+  location: string;
+  /** Formato YYYY-MM */
+  date: string;
+  /** Puesto obtenido o "Participante" */
+  result: string;
+  role: string;
+  teamSize?: number;
+  project: {
+    title: string;
+    description: string;
+    image: string;
+    technologies: string[];
+    highlights: string[];
+    liveUrl?: string;
+    githubUrl?: string;
+  };
+}
+
+/** Área a la que pertenece una tecnología, para agruparlas en las tarjetas */
+export type TechArea =
+  | 'frontend'
+  | 'backend'
+  | 'data'
+  | 'ml'
+  | 'database'
+  | 'mobile'
+  | 'desktop'
+  | 'devops'
+  | 'integrations'
+  | 'game';
 
 export interface NavItem {
   id: string;

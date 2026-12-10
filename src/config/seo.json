@@ -33,6 +33,13 @@
       "priority": "0.7"
     },
     {
+      "path": "/hackathons",
+      "title": "Hackatones | Daniel Moyolema",
+      "description": "Hackatones en los que ha participado Daniel Moyolema: ExpoClean Hackathon 2026 (5.º lugar) y Hackathon CTT-FISEI UTA, con proyectos de IA.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
       "path": "/contact",
       "title": "Contacto | Daniel Moyolema",
       "description": "Contacta a Daniel Moyolema por WhatsApp o LinkedIn para proyectos de desarrollo web, APIs o colaboraciones. Descarga su CV.",
