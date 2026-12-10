@@ -6,22 +6,22 @@
   "routes": [
     {
       "path": "/",
-      "title": "Daniel Moyolema | Desarrollador Full-Stack en Ecuador",
-      "description": "Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL.",
+      "title": "Daniel Moyolema | Desarrollador full-stack y de datos en Ecuador",
+      "description": "Portafolio de Daniel Moyolema, desarrollador full-stack y de datos en Ambato, Ecuador: APIs con FastAPI, React, ETL y Machine Learning, y proyectos freelance para empresas.",
       "changefreq": "monthly",
       "priority": "1.0"
     },
     {
       "path": "/about",
       "title": "Sobre mí | Daniel Moyolema",
-      "description": "Conoce la experiencia, habilidades y formación de Daniel Moyolema, desarrollador Full-Stack e Ingeniero en Tecnologías de la Información.",
+      "description": "Experiencia freelance, habilidades por área (backend, datos, Machine Learning, frontend) y formación de Daniel Moyolema, Ingeniería en TI en la Universidad Técnica de Ambato.",
       "changefreq": "monthly",
       "priority": "0.8"
     },
     {
       "path": "/projects",
       "title": "Proyectos | Daniel Moyolema",
-      "description": "Proyectos de desarrollo web y APIs de Daniel Moyolema: sistemas de pedidos con FastAPI y React, facturación con ASP.NET Core y más.",
+      "description": "Proyectos de Daniel Moyolema: integraciones de sistemas conectados al ERP, facturación electrónica SRI, asistentes de WhatsApp con IA, BI con Machine Learning y más.",
       "changefreq": "monthly",
       "priority": "0.9"
     },

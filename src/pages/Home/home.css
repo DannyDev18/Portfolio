@@ -1,0 +1,111 @@
+/*
+ * Coreografía de scroll de la portada. Cada sección recibe --p (0 → 1) desde useScrollProgress.
+ * Solo se anima en pantallas anchas y con movimiento permitido (html.motion-ok); en móvil y con
+ * "reducir movimiento" todo queda visible y estático.
+ * Rendimiento: solo se animan transform y opacity (no hay repintado de radios ni sombras).
+ */
+
+@media (min-width: 1024px) {
+  /* ---------- Hero: el nombre se abre y se desvanece, la foto viaja al centro ---------- */
+  .motion-ok .hero-pin {
+    height: 200vh;
+  }
+
+  .motion-ok .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .motion-ok .hero-line-1 {
+    transform: translateX(calc(var(--p, 0) * -30vw));
+    opacity: calc(1 - var(--p, 0) * 1.6);
+  }
+
+  .motion-ok .hero-line-2 {
+    transform: translateX(calc(var(--p, 0) * 30vw));
+    opacity: calc(1 - var(--p, 0) * 1.6);
+  }
+
+  .motion-ok .hero-figure {
+    transform: translateX(calc(var(--p, 0) * -24vw)) scale(calc(1 + var(--p, 0) * 0.3));
+  }
+
+  .motion-ok .hero-glow {
+    opacity: calc(1 - var(--p, 0) * 1.4);
+  }
+
+  .motion-ok .hero-fade {
+    opacity: calc(1 - var(--p, 0) * 2.6);
+    transform: translateY(calc(var(--p, 0) * 50px));
+  }
+
+  .motion-ok .hero-orbit > * {
+    transform: translate(
+      calc(-50% + var(--x) * (1 + var(--p, 0) * 1.4)),
+      calc(-50% + var(--y) * (1 + var(--p, 0) * 1.4))
+    );
+    opacity: calc(1 - var(--p, 0) * 1.8);
+  }
+
+  .motion-ok .hero-scroll-hint {
+    opacity: calc(1 - var(--p, 0) * 4);
+  }
+
+  /* ---------- Manifiesto: las palabras se iluminan una a una ---------- */
+  .motion-ok .manifesto-pin {
+    height: 200vh;
+  }
+
+  .motion-ok .manifesto-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .motion-ok .manifesto-word {
+    opacity: clamp(0.16, calc((var(--p, 0) * 1.15 - var(--i)) * 12), 1);
+  }
+
+  /* ---------- Proyectos: desplazamiento horizontal fijado ---------- */
+  .motion-ok .rail-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .motion-ok .rail-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding-left: max(2rem, calc((100vw - 76rem) / 2 + 2rem));
+    padding-right: 2rem;
+    transform: translate3d(calc(var(--p, 0) * var(--dist, 0px) * -1), 0, 0);
+    will-change: transform;
+  }
+
+  .motion-ok .rail-track > li {
+    width: 23rem;
+    flex: none;
+  }
+
+  .motion-ok .rail-bar {
+    display: block;
+  }
+
+  .motion-ok .rail-progress {
+    transform: scaleX(var(--p, 0));
+  }
+
+  /* Posición base de la órbita (también sin movimiento) */
+  .hero-orbit > * {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+  }
+}

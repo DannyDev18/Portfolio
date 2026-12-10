@@ -2,30 +2,15 @@
  * Datos estáticos y configuración del portafolio
  */
 
-import { Certification, Hackathon, NavItem, Project, TechArea, Technology } from '../types';
+import { Certification, Education, Experience, Hackathon, NavItem, Project, ProjectContext, SkillArea, TechArea } from '../types';
 import { ENV } from '../config/env';
-
-// Iconos de tecnologías
-import htmlIcon from '../assets/images/html.png';
-import cssIcon from '../assets/images/css.png';
-import javascriptIcon from '../assets/images/javascript.png';
-import typescriptIcon from '../assets/images/typescript.png';
-import reactIcon from '../assets/images/react.png';
-import aspnetIcon from '../assets/images/aspnet.png';
-import mongodbIcon from '../assets/images/mongo.png';
-import postgresqlIcon from '../assets/images/postgresql.png';
-import gitIcon from '../assets/images/git.png';
-import sqlServerIcon from '../assets/images/sql_server.png';
-import pythonIcon from '../assets/images/python.png';
-import dockerIcon from '../assets/images/docker.png';
-import fastApiIcon from '../assets/images/fastapiIcon.png';
 
 // Imágenes de proyectos
 import monkeytypeImage from '../assets/images/monketype.webp';
 import backendImage from '../assets/images/Backend.webp';
 import frontendImage from '../assets/images/frontend.webp';
 import godotGameImage from '../assets/images/juegocelula.webp';
-import hospitalImage from '../assets/images/ProjectoFarmacia.webp';
+import hospitalImage from '../assets/images/hospital-management.webp';
 import portfolioImage from '../assets/images/portafolio.webp';
 import grillBackendImage from '../assets/images/backend_grill.webp';
 import grillFrontendImage from '../assets/images/grill_frontend.webp';
@@ -36,11 +21,15 @@ import xmlGeneratorImage from '../assets/images/sri-xml-generator.webp';
 import virtualFittingImage from '../assets/images/virtual-fitting.webp';
 import cttApiImage from '../assets/images/ctt-api.webp';
 import gadsImage from '../assets/images/gads-backend.webp';
-import footballAiImage from '../assets/images/football-ai.webp';
 import pharmacyImage from '../assets/images/pharmacy-billing.webp';
 import cleaniqImage from '../assets/images/hackathon-cleaniq.webp';
 import cttHackathonImage from '../assets/images/hackathon-ctt.webp';
 import odooTraccarImage from '../assets/images/odoo-traccar.webp';
+
+// Vista previa de certificados (primera página de cada PDF)
+import certPythonImage from '../assets/images/certs/cert-python.webp';
+import certScrumImage from '../assets/images/certs/cert-scrum.webp';
+import certCloudImage from '../assets/images/certs/cert-cloud.webp';
 
 // Documentos
 import resumePDF from '../assets/documents/CV_Daniel Moyolema.pdf';
@@ -51,12 +40,12 @@ import scrumCertificatePDF from '../assets/documents/Scrum Certificate.pdf';
 // Información personal
 export const PERSONAL_INFO = {
   name: 'Daniel Moyolema',
-  title: 'Desarrollador Full-Stack',
-  location: 'Ecuador',
+  title: 'Desarrollador full-stack y de datos',
+  location: 'Ambato, Ecuador',
   phone: `+${ENV.whatsappNumber}`,
   email: ENV.contactEmail,
   siteUrl: ENV.siteUrl,
-  bio: 'Desarrollador Full-Stack apasionado por las tecnologías web modernas. Construyo aplicaciones escalables y centradas en el usuario con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL y NoSQL. Siempre aprendiendo y buscando resolver problemas complejos.',
+  bio: 'Desarrollo aplicaciones web, APIs y procesos de datos. Desde 2025 trabajo como freelancer para empresas de Ecuador: integraciones de sistemas conectados al ERP, facturación electrónica para el SRI y asistentes con IA en WhatsApp.',
   resume: resumePDF as string,
   resumeFilename: 'CV_Daniel_Moyolema.pdf',
   social: {
@@ -81,6 +70,12 @@ Detalles técnicos:
 
 ¿Tendrías disponibilidad para una breve reunión y conversar sobre los requerimientos?`;
 
+/** Mensajes listos para WhatsApp según el motivo del contacto (página de contacto) */
+export const WHATSAPP_TEMPLATES = {
+  job: 'Hola Daniel, vi tu portafolio. Tenemos una vacante de desarrollador y me gustaría conversar contigo.\n\nPuesto: \nModalidad (remoto / híbrido / presencial): \nStack del equipo: ',
+  project: 'Hola Daniel, vi tu portafolio y tengo un proyecto en el que me podrías ayudar.\n\nQué necesito resolver: \nPlazo aproximado: ',
+} as const;
+
 export const WHATSAPP_CONFIG = {
   number: ENV.whatsappNumber,
   message: DEFAULT_WHATSAPP_MESSAGE,
@@ -96,37 +91,6 @@ export const NAVIGATION_ITEMS: NavItem[] = [
   { id: 'certifications', label: 'Certificaciones', path: '/certifications' },
   { id: 'hackathons', label: 'Hackatones', path: '/hackathons' },
   { id: 'contact', label: 'Contacto', path: '/contact' },
-];
-
-// Tecnologías
-export const TECHNOLOGY_CATEGORY_LABELS = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  database: 'Bases de datos',
-  devtools: 'Herramientas',
-} as const;
-
-export const PROFICIENCY_LABELS = {
-  beginner: 'Básico',
-  intermediate: 'Intermedio',
-  advanced: 'Avanzado',
-  expert: 'Experto',
-} as const;
-
-export const TECHNOLOGIES: Technology[] = [
-  { id: 'html', name: 'HTML5', icon: htmlIcon, category: 'frontend', proficiency: 'advanced', color: '#E34F26' },
-  { id: 'css', name: 'CSS3', icon: cssIcon, category: 'frontend', proficiency: 'advanced', color: '#1572B6' },
-  { id: 'javascript', name: 'JavaScript', icon: javascriptIcon, category: 'frontend', proficiency: 'advanced', color: '#F7DF1E' },
-  { id: 'typescript', name: 'TypeScript', icon: typescriptIcon, category: 'frontend', proficiency: 'intermediate', color: '#3178C6' },
-  { id: 'react', name: 'React', icon: reactIcon, category: 'frontend', proficiency: 'advanced', color: '#61DAFB' },
-  { id: 'aspnet', name: 'ASP.NET Core', icon: aspnetIcon, category: 'backend', proficiency: 'intermediate', color: '#512BD4' },
-  { id: 'python', name: 'Python', icon: pythonIcon, category: 'backend', proficiency: 'intermediate', color: '#3776AB' },
-  { id: 'fastapi', name: 'FastAPI', icon: fastApiIcon, category: 'backend', proficiency: 'intermediate', color: '#009688' },
-  { id: 'mongodb', name: 'MongoDB', icon: mongodbIcon, category: 'database', proficiency: 'intermediate', color: '#47A248' },
-  { id: 'postgresql', name: 'PostgreSQL', icon: postgresqlIcon, category: 'database', proficiency: 'intermediate', color: '#336791' },
-  { id: 'sqlserver', name: 'SQL Server', icon: sqlServerIcon, category: 'database', proficiency: 'intermediate', color: '#CC2927' },
-  { id: 'git', name: 'Git', icon: gitIcon, category: 'devtools', proficiency: 'advanced', color: '#F05032' },
-  { id: 'docker', name: 'Docker', icon: dockerIcon, category: 'devtools', proficiency: 'intermediate', color: '#2496ED' },
 ];
 
 // Proyectos
@@ -171,6 +135,53 @@ export const TECH_AREA_BY_NAME: ReadonlyMap<string, TechArea> = new Map(
   ),
 );
 
+/*
+ * Habilidades que se muestran en "Sobre mí" y en la portada: una selección a mano de lo
+ * que más uso y domino. Las librerías menores siguen apareciendo en cada proyecto.
+ */
+export const SKILL_AREAS: SkillArea[] = [
+  {
+    area: 'backend',
+    summary: 'APIs REST con autenticación, roles, pruebas y documentación.',
+    skills: ['Python', 'FastAPI', 'NestJS', 'C#', 'ASP.NET Core', 'Odoo'],
+  },
+  {
+    area: 'frontend',
+    summary: 'Interfaces de trabajo diario: tablas, formularios y paneles.',
+    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS'],
+  },
+  {
+    area: 'data',
+    summary: 'ETL desde ERPs hacia data warehouses dimensionales y paneles de BI.',
+    skills: ['ETL', 'Data Warehouse', 'pandas', 'Streamlit'],
+  },
+  {
+    area: 'ml',
+    summary: 'Predicción de demanda y abandono, y asistentes con LLM y búsqueda semántica.',
+    skills: ['scikit-learn', 'LightGBM', 'CatBoost', 'LLM', 'pgvector'],
+  },
+  {
+    area: 'database',
+    summary: 'Modelado relacional, consultas analíticas y acceso seguro de solo lectura.',
+    skills: ['PostgreSQL', 'SQL Server', 'MongoDB', 'Supabase'],
+  },
+  {
+    area: 'integrations',
+    summary: 'Conexión con lo que la empresa ya usa: ERP, SRI y mensajería.',
+    skills: ['WhatsApp Cloud API', 'Traccar', 'Telegram API'],
+  },
+  {
+    area: 'devops',
+    summary: 'Despliegue reproducible y entrega continua.',
+    skills: ['Docker', 'GitHub Actions', 'Git'],
+  },
+  {
+    area: 'mobile',
+    summary: 'Apps móviles que acompañan al sistema web.',
+    skills: ['Flutter'],
+  },
+];
+
 export const PROJECT_CATEGORY_LABELS = {
   web: 'Aplicaciones web',
   backend: 'Backend / APIs',
@@ -185,12 +196,36 @@ export const PROJECT_CATEGORY_LABELS = {
  */
 export const PROJECTS: Project[] = [
   {
+    id: 'cuadre-bank-reconciliation',
+    title: 'Cuadre: conciliación bancaria',
+    description:
+      'Plataforma multiempresa que concilia estados de cuenta bancarios de Ecuador contra el ERP de la empresa. Un agente de Windows se conecta al ERP por ODBC con un catálogo cerrado de operaciones de solo lectura y siempre inicia la conexión hacia el servidor, por lo que el ERP no queda expuesto. Todo corre en infraestructura propia, sin servicios externos, e incluye una app móvil.',
+    shortDescription: 'Conciliación bancaria multiempresa conectada al ERP, con web, app móvil y agente ODBC.',
+    image: cuadreImage,
+    context: 'freelance',
+    category: 'web',
+    tags: ['React', 'FastAPI', 'PostgreSQL', 'Flutter', 'Docker'],
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Recharts', 'FastAPI', 'Python', 'PostgreSQL', 'Flutter', 'Docker'],
+    features: [
+      'Lectura de estados de cuenta de varios bancos ecuatorianos con parsers dedicados',
+      'Motor de conciliación independiente del framework web',
+      'Agente Windows (pyodbc + PyInstaller) que se ejecuta como servicio y solo lee el ERP',
+      'Autenticación propia con Argon2id, sesiones rotativas y doble factor (TOTP)',
+      'Interfaz mobile-first con React y app móvil en Flutter',
+      'Despliegue con Docker, respaldos y procedimiento de reversión documentados',
+    ],
+    isPrivate: true,
+    featured: true,
+    completedDate: '2026-11',
+  },
+  {
     id: 'odoo-traccar-logistics',
     title: 'Odoo + Traccar: logística con GPS, ETL y Machine Learning',
     description:
       'Sistema de gestión de entregas que integra Odoo 16 (ventas, facturación y despacho) con Traccar para el seguimiento GPS de los vehículos, optimización de rutas y un portal móvil para conductores. Un ETL lleva los datos operativos a un Data Warehouse dimensional en PostgreSQL, sobre el que trabajan un panel de BI y los modelos de Machine Learning de predicción de demanda y de destinos de viaje. Proyecto académico en equipo.',
     shortDescription: 'Entregas con Odoo y GPS Traccar, con ETL a un Data Warehouse, BI y modelos de Machine Learning.',
     image: odooTraccarImage,
+    context: 'academic',
     category: 'ai',
     role: 'Análisis de datos (ETL y Machine Learning) y parte del backend',
     tags: ['ETL', 'Machine Learning', 'Odoo', 'FastAPI', 'PostgreSQL'],
@@ -214,37 +249,17 @@ export const PROJECTS: Project[] = [
     completedDate: '2026-11',
   },
   {
-    id: 'cuadre-bank-reconciliation',
-    title: 'Cuadre: conciliación bancaria',
-    description:
-      'Plataforma multiempresa que concilia estados de cuenta bancarios de Ecuador contra el ERP de la empresa. Un agente de Windows se conecta al ERP por ODBC con un catálogo cerrado de operaciones de solo lectura y siempre inicia la conexión hacia el servidor, por lo que el ERP no queda expuesto. Todo corre en infraestructura propia, sin servicios externos, e incluye una app móvil.',
-    shortDescription: 'Conciliación bancaria multiempresa conectada al ERP, con web, app móvil y agente ODBC.',
-    image: cuadreImage,
-    category: 'web',
-    tags: ['React', 'FastAPI', 'PostgreSQL', 'Flutter', 'Docker'],
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Recharts', 'FastAPI', 'Python', 'PostgreSQL', 'Flutter', 'Docker'],
-    features: [
-      'Lectura de estados de cuenta de varios bancos ecuatorianos con parsers dedicados',
-      'Motor de conciliación independiente del framework web',
-      'Agente Windows (pyodbc + PyInstaller) que se ejecuta como servicio y solo lee el ERP',
-      'Autenticación propia con Argon2id, sesiones rotativas y doble factor (TOTP)',
-      'Interfaz mobile-first con React y app móvil en Flutter',
-      'Despliegue con Docker, respaldos y procedimiento de reversión documentados',
-    ],
-    isPrivate: true,
-    featured: true,
-    completedDate: '2026-11',
-  },
-  {
     id: 'bi-platform',
     title: 'Plataforma de Business Intelligence con Machine Learning',
     description:
       'Proyecto de tesis: plataforma de analítica de punta a punta para empresas con varias sucursales. Extrae datos del ERP en modo solo lectura, los carga en un data warehouse dimensional en PostgreSQL y entrena modelos de Machine Learning para predecir demanda, anticipar el abandono de clientes y segmentarlos. Los resultados se sirven con motores de decisión explicables y dashboards por rol.',
     shortDescription: 'ETL, data warehouse, 3 modelos de ML y dashboards por rol para empresas multisucursal.',
     image: biPlatformImage,
+    context: 'academic',
+    role: 'Proyecto de tesis: diseño y desarrollo completo',
     category: 'ai',
-    tags: ['Machine Learning', 'FastAPI', 'PostgreSQL', 'React', 'ETL'],
-    technologies: ['Python', 'LightGBM', 'CatBoost', 'scikit-learn', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Docker'],
+    tags: ['ETL', 'Machine Learning', 'FastAPI', 'PostgreSQL', 'React'],
+    technologies: ['Python', 'ETL', 'Data Warehouse', 'LightGBM', 'CatBoost', 'scikit-learn', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Docker'],
     features: [
       'ETL desde el ERP de producción en modo solo lectura',
       'Data warehouse dimensional en PostgreSQL 16',
@@ -265,6 +280,7 @@ export const PROJECTS: Project[] = [
       'Asistente de WhatsApp para una tienda de repuestos que responde consultas de disponibilidad, precio y compatibilidad desde varios números de la empresa. Entiende lenguaje informal ("algo para frenar un Aveo 2012"), busca en el catálogo real con búsqueda semántica y nunca inventa datos: todo precio o stock se verifica por código contra la base de datos antes de enviarse.',
     shortDescription: 'Bot de WhatsApp con búsqueda semántica y respuestas verificadas contra el catálogo real.',
     image: chatbotImage,
+    context: 'freelance',
     category: 'ai',
     tags: ['IA', 'WhatsApp API', 'FastAPI', 'pgvector'],
     technologies: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'WhatsApp Cloud API', 'Ollama', 'LLM', 'Docker'],
@@ -287,6 +303,7 @@ export const PROJECTS: Project[] = [
       'Aplicación que genera, firma y envía comprobantes electrónicos al SRI de Ecuador a partir del ERP de la empresa. La conexión a la base de producción es estrictamente de solo lectura, con una protección que rechaza cualquier sentencia que no sea una consulta. Incluye panel web de administración, licencias por equipo y notificaciones automáticas.',
     shortDescription: 'Facturación electrónica SRI desde el ERP: generación de XML, firma y envío.',
     image: xmlGeneratorImage,
+    context: 'freelance',
     category: 'backend',
     tags: ['Python', 'SRI', 'XML', 'ODBC', 'React'],
     technologies: ['Python', 'pyodbc', 'lxml', 'cryptography', 'ReportLab', 'React', 'Vite', 'Telegram API'],
@@ -309,6 +326,7 @@ export const PROJECTS: Project[] = [
       'MVP full-stack de un probador virtual: el usuario sube su foto y prueba prendas generadas con IA. Incluye un motor de recomendaciones ("Combina con"), carrito, panel de administración y un diseño de privacidad basado en la Ley Orgánica de Protección de Datos Personales de Ecuador.',
     shortDescription: 'Prueba de ropa con IA, recomendaciones y privacidad conforme a la LOPDP.',
     image: virtualFittingImage,
+    context: 'freelance',
     category: 'ai',
     tags: ['Next.js', 'FastAPI', 'IA generativa', 'pgvector'],
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python', 'PostgreSQL', 'pgvector', 'Docker'],
@@ -320,6 +338,7 @@ export const PROJECTS: Project[] = [
       'Arquitectura en capas con patrón Repository e inyección de dependencias',
       'Tema claro/oscuro y panel de administración',
     ],
+    liveUrl: 'https://vestidor.dannydevec.me/',
     isPrivate: true,
     featured: true,
     completedDate: '2026-12',
@@ -331,6 +350,7 @@ export const PROJECTS: Project[] = [
       'API REST para la gestión de usuarios, cursos e inscripciones, con autenticación JWT, migraciones con Alembic, pruebas automatizadas y despliegue con Docker.',
     shortDescription: 'API REST de cursos e inscripciones con FastAPI, SQLModel y PostgreSQL.',
     image: cttApiImage,
+    context: 'academic',
     category: 'backend',
     tags: ['FastAPI', 'PostgreSQL', 'JWT', 'Docker'],
     technologies: ['FastAPI', 'Python', 'SQLModel', 'PostgreSQL', 'Alembic', 'JWT', 'Docker'],
@@ -342,7 +362,7 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/DannyDev18/Back-CTT',
     featured: false,
-    completedDate: '2026-11',
+    completedDate: '2026-08',
   },
   {
     id: 'gads-backend',
@@ -363,25 +383,6 @@ export const PROJECTS: Project[] = [
     isPrivate: true,
     featured: false,
     completedDate: '2026-06',
-  },
-  {
-    id: 'football-ai',
-    title: 'Football AI: predicción de partidos',
-    description:
-      'Backend que predice resultados de partidos de fútbol con Machine Learning: ingesta de datos, ingeniería de características, entrenamiento de modelos y una API REST para consultar las predicciones.',
-    shortDescription: 'Predicción de resultados de fútbol con XGBoost y una API en FastAPI.',
-    image: footballAiImage,
-    category: 'ai',
-    tags: ['Machine Learning', 'XGBoost', 'FastAPI'],
-    technologies: ['Python', 'FastAPI', 'scikit-learn', 'XGBoost', 'pandas', 'PostgreSQL', 'Redis'],
-    features: [
-      'Pipeline de ingesta y procesamiento de datos',
-      'Ingeniería de características y entrenamiento de modelos',
-      'API REST para consultar predicciones',
-    ],
-    isPrivate: true,
-    featured: false,
-    completedDate: '2026-02',
   },
   {
     id: 'grill-backend',
@@ -440,6 +441,7 @@ export const PROJECTS: Project[] = [
       'Backend del proyecto final de Desarrollo Web, implementado con C# y ASP.NET Core. Incluye módulos de facturación, pagos, productos e imágenes, además de autenticación y gestión de roles con Identity, migraciones de Entity Framework y servicios de validación, logging y manejo transaccional.',
     shortDescription: 'Backend en ASP.NET Core con facturación, pagos y gestión de usuarios.',
     image: backendImage,
+    context: 'academic',
     category: 'backend',
     tags: ['C#', 'ASP.NET Core', 'Entity Framework', 'API'],
     technologies: ['C#', 'ASP.NET Core', 'Entity Framework', 'SQL Server', 'Cloudinary'],
@@ -461,6 +463,7 @@ export const PROJECTS: Project[] = [
       'Frontend del proyecto final de Desarrollo Web, enfocado en la experiencia de usuario y en componentes tipados con TypeScript. Consume la API del backend de facturación y mantiene una interfaz consistente y responsiva.',
     shortDescription: 'Frontend en TypeScript con componentes tipados para el sistema de facturación.',
     image: frontendImage,
+    context: 'academic',
     category: 'web',
     tags: ['TypeScript', 'CSS', 'Frontend'],
     technologies: ['TypeScript', 'CSS3', 'HTML5'],
@@ -521,6 +524,7 @@ export const PROJECTS: Project[] = [
       'Colaboración en un videojuego desarrollado en Godot con GDScript, con escenas, scripts y recursos organizados. Repositorio privado.',
     shortDescription: 'Videojuego desarrollado en Godot con GDScript.',
     image: godotGameImage,
+    context: 'personal',
     category: 'game',
     tags: ['Godot', 'GDScript', 'Videojuego'],
     technologies: ['Godot', 'GDScript'],
@@ -540,6 +544,7 @@ export const PROJECTS: Project[] = [
       'Este sitio: portafolio personal para presentar proyectos, habilidades y certificaciones. Construido con React, TypeScript y Tailwind CSS, con carga diferida de páginas, animaciones accesibles y configuración por variables de entorno.',
     shortDescription: 'Portafolio con proyectos, habilidades, certificaciones y contacto.',
     image: portfolioImage,
+    context: 'personal',
     category: 'web',
     tags: ['React', 'TypeScript', 'Tailwind CSS'],
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -560,6 +565,7 @@ export const PROJECTS: Project[] = [
       'Aplicación de test de velocidad de escritura inspirada en MonkeyType, construida con JavaScript puro para practicar los fundamentos del desarrollo web sin frameworks. Calcula las PPM en tiempo real, mide la precisión y ofrece una interfaz limpia y sin distracciones.',
     shortDescription: 'Test de velocidad de escritura con métricas en tiempo real.',
     image: monkeytypeImage,
+    context: 'personal',
     category: 'web',
     tags: ['HTML5', 'CSS3', 'JavaScript'],
     technologies: ['HTML5', 'CSS3', 'JavaScript'],
@@ -576,6 +582,56 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+// Tipo de proyecto (se muestra como etiqueta en cada tarjeta)
+export const PROJECT_CONTEXT_LABELS: Record<ProjectContext, string> = {
+  freelance: 'Freelance',
+  academic: 'Académico',
+  personal: 'Personal',
+};
+
+// Experiencia (de la más reciente a la más antigua)
+export const EXPERIENCE: Experience[] = [
+  {
+    id: 'freelance',
+    role: 'Desarrollador freelance',
+    organization: 'Clientes en Ecuador',
+    period: '2025 – actualidad',
+    summary:
+      'Desarrollo software a medida para empresas: integración con el ERP, facturación electrónica y asistentes con IA. Me encargo del análisis, el desarrollo, el despliegue y el soporte.',
+    projectIds: ['cuadre-bank-reconciliation', 'sri-xml-generator', 'whatsapp-parts-chatbot', 'ai-virtual-fitting'],
+  },
+  {
+    id: 'uta-ctt',
+    role: 'Desarrollador full-stack',
+    organization: 'Universidad Técnica de Ambato, Centro de Transferencia de Tecnología (CTT)',
+    period: 'mar 2026 – ago 2026',
+    summary:
+      'Desarrollo full-stack del sistema del CTT para gestionar sus cursos: información académica, inscripción de estudiantes y seguimiento. Me encargué del backend: API, autenticación, migraciones y pruebas.',
+    projectIds: ['ctt-courses-api'],
+  },
+  {
+    id: 'university-teams',
+    role: 'Proyectos universitarios en equipo',
+    organization: 'Universidad Técnica de Ambato',
+    period: '2024 – 2025',
+    summary:
+      'Sistemas completos desarrollados con metodología Scrum: facturación electrónica con gestión de usuarios, roles e inventario, y un sistema de pedidos para restaurante con integración a WhatsApp.',
+    projectIds: ['billing-backend', 'billing-frontend', 'grill-backend', 'grill-frontend'],
+  },
+];
+
+// Formación
+export const EDUCATION: Education[] = [
+  {
+    id: 'uta-ti',
+    degree: 'Ingeniería en Tecnologías de la Información',
+    institution: 'Universidad Técnica de Ambato',
+    period: '2020 – actualidad',
+    status: 'En titulación. Tesis: plataforma de Business Intelligence con Machine Learning.',
+    subjects: ['Desarrollo de software', 'Bases de datos', 'Arquitectura de sistemas', 'Ingeniería web', 'Programación avanzada'],
+  },
+];
+
 // Hackatones y concursos
 export const HACKATHONS: Hackathon[] = [
   {
@@ -584,6 +640,7 @@ export const HACKATHONS: Hackathon[] = [
     location: 'Quito, Ecuador',
     date: '2026-10',
     result: '5.º lugar',
+    summary: 'Cotizador con IA: el cliente describe los espacios por chat o voz y recibe la cotización calculada.',
     role: 'Backend e implementación de IA',
     teamSize: 5,
     project: {
@@ -593,11 +650,9 @@ export const HACKATHONS: Hackathon[] = [
       image: cleaniqImage,
       technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'Prisma', 'PostgreSQL', 'pgvector', 'Supabase', 'OpenAI API', 'Docker'],
       highlights: [
-        'API REST en NestJS con Prisma y documentación Swagger',
-        'Cotización conversacional con IA por texto y voz',
-        'Base de conocimiento con búsqueda semántica (RAG sobre pgvector)',
-        'Cálculos monetarios exactos en PostgreSQL',
-        'Autenticación y roles con Supabase Auth',
+        'Cotización conversacional por texto y voz',
+        'RAG sobre pgvector como base de conocimiento',
+        'API en NestJS con cálculos monetarios exactos',
       ],
     },
   },
@@ -607,6 +662,7 @@ export const HACKATHONS: Hackathon[] = [
     location: 'Universidad Técnica de Ambato, Ecuador',
     date: '2026-10',
     result: 'Participante',
+    summary: 'Agente de IA que responde dudas sobre los cursos de la FISEI e inscribe a los interesados, también por WhatsApp.',
     role: 'Integrante del equipo de desarrollo',
     project: {
       title: 'Agente de IA para el catálogo de cursos CTT-FISEI',
@@ -615,10 +671,9 @@ export const HACKATHONS: Hackathon[] = [
       image: cttHackathonImage,
       technologies: ['Next.js', 'React', 'Tailwind CSS', 'FastAPI', 'Python', 'Supabase', 'Google OAuth', 'whatsapp-web.js'],
       highlights: [
-        'Chat con IA sobre el catálogo real de cursos',
-        'Mismo agente disponible por WhatsApp',
-        'Panel de administración con Supabase Auth y Google OAuth',
-        'Importación de cursos por CSV',
+        'Chat con IA sobre el catálogo real',
+        'El mismo agente atiende por WhatsApp',
+        'Panel de administración con Google OAuth',
       ],
     },
   },
@@ -633,7 +688,7 @@ export const CERTIFICATIONS: Certification[] = [
     issuedDate: '2025-12-21',
     hours: 40,
     skills: ['Python', 'POO', 'Decoradores y generadores', 'Consumo de APIs'],
-    icon: '🐍',
+    image: certPythonImage,
     pdfUrl: pythonCertificatePDF,
     pdfFilename: 'Certificado_Python_UNEMI.pdf',
   },
@@ -644,7 +699,7 @@ export const CERTIFICATIONS: Certification[] = [
     issuedDate: '2025-09-17',
     credentialId: 'IgeY6yaX1u',
     skills: ['Scrum', 'Metodologías ágiles', 'Trabajo en equipo'],
-    icon: '✅',
+    image: certScrumImage,
     pdfUrl: scrumCertificatePDF,
     pdfFilename: 'Certificado_Scrum_Foundations.pdf',
   },
@@ -655,16 +710,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuedDate: '2025-05-21',
     credentialId: '388189723',
     skills: ['Cloud Computing', 'Infraestructura', 'Servicios en la nube'],
-    icon: '☁️',
+    image: certCloudImage,
     pdfUrl: cloudComputingPDF,
     pdfFilename: 'Certificado_Cloud_Computing.pdf',
   },
 ];
-
-// Estadísticas reales derivadas de los datos
-export const PORTFOLIO_STATS = {
-  projects: PROJECTS.length,
-  technologies: TECHNOLOGIES.length,
-  certifications: CERTIFICATIONS.length,
-  hackathons: HACKATHONS.length,
-} as const;
