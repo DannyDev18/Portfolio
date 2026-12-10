@@ -74,6 +74,8 @@ module.exports = {
       boxShadow: {
         'glass': '0 8px 32px rgba(31, 38, 135, 0.37)',
         'glow': '0 0 20px rgba(100, 255, 218, 0.3)',
+        '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.6)',
+        'input': '0 0 0 3px rgba(100, 255, 218, 0.15)',
         'inner-light': 'inset 0 1px 0 rgba(255, 255, 255, 0.1)',
       },
       animation: {
@@ -151,6 +153,18 @@ module.exports = {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         'glass-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%)',
+        // Definidos como variables CSS en src/styles/globals.css
+        'gradient-dark': 'var(--gradient-dark)',
+        'gradient-card-dark': 'var(--gradient-card-dark)',
+        'gradient-accent-gray': 'var(--gradient-accent-gray)',
+        'gradient-secondary-gray': 'var(--gradient-secondary-gray)',
+        'gradient-radial-light': 'var(--gradient-radial-light)',
+        'gradient-radial-accent': 'var(--gradient-radial-accent)',
+      },
+      opacity: {
+        '2': '0.02',
+        '3': '0.03',
+        '8': '0.08',
       },
       transitionDuration: {
         '400': '400ms',

@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Valores personales (p. ej. REACT_APP_CONTACT_EMAIL) van en .env.local (ignorado arriba)
+
+# generados por scripts/generate-seo.js
+/public/sitemap.xml
+/public/robots.txt
