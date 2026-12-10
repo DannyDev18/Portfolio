@@ -23,20 +23,3 @@ export const formatDate = (value: string, style: 'month' | 'day' = 'month'): str
 
 /** Valor numérico comparable para ordenar fechas "YYYY-MM[-DD]" */
 export const dateSortKey = (value: string): number => Number(value.replace(/-/g, '').padEnd(8, '0'));
-
-/** Retardo escalonado (en segundos) para animaciones de listas */
-export const getStaggerDelay = (index: number, baseDelay = 0.1, increment = 0.1): number =>
-  baseDelay + index * increment;
-
-/** Limita la frecuencia de ejecución de una función */
-export const throttle = <T extends (...args: any[]) => void>(func: T, limit: number) => {
-  let inThrottle = false;
-  return (...args: Parameters<T>) => {
-    if (inThrottle) return;
-    func(...args);
-    inThrottle = true;
-    setTimeout(() => {
-      inThrottle = false;
-    }, limit);
-  };
-};

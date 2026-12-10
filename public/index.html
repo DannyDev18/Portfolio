@@ -3,15 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#09090B" />
+
+    <!-- Tema y movimiento antes del primer pintado: evita el parpadeo claro/oscuro -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : true; // oscuro por defecto (identidad del sitio)
+          if (dark) d.classList.add('dark');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        } catch (e) {}
+      })();
+    </script>
 
     <!--
       SEO. Los valores de título, descripción, canonical y og:url de esta plantilla
       corresponden a "/" y se sobrescriben por ruta en el build (scripts/prerender-meta.js)
       y en el navegador (hook useSeo). Los textos viven en src/config/seo.json.
     -->
-    <title>Daniel Moyolema | Desarrollador Full-Stack en Ecuador</title>
-    <meta name="description" content="Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL." />
+    <title>Daniel Moyolema | Desarrollador full-stack y de datos en Ecuador</title>
+    <meta name="description" content="Portafolio de Daniel Moyolema, desarrollador full-stack y de datos en Ambato, Ecuador: APIs con FastAPI, React, ETL y Machine Learning, y proyectos freelance para empresas." />
     <meta name="author" content="Daniel Moyolema" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="%REACT_APP_SITE_URL%/" />
@@ -20,8 +33,8 @@
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:site_name" content="Daniel Moyolema" />
-    <meta property="og:title" content="Daniel Moyolema | Desarrollador Full-Stack en Ecuador" />
-    <meta property="og:description" content="Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL." />
+    <meta property="og:title" content="Daniel Moyolema | Desarrollador full-stack y de datos en Ecuador" />
+    <meta property="og:description" content="Portafolio de Daniel Moyolema, desarrollador full-stack y de datos en Ambato, Ecuador: APIs con FastAPI, React, ETL y Machine Learning, y proyectos freelance para empresas." />
     <meta property="og:url" content="%REACT_APP_SITE_URL%/" />
     <meta property="og:image" content="%REACT_APP_SITE_URL%/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -32,8 +45,8 @@
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel Moyolema | Desarrollador Full-Stack en Ecuador" />
-    <meta name="twitter:description" content="Portafolio de Daniel Moyolema, desarrollador Full-Stack en Ecuador: aplicaciones web con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL." />
+    <meta name="twitter:title" content="Daniel Moyolema | Desarrollador full-stack y de datos en Ecuador" />
+    <meta name="twitter:description" content="Portafolio de Daniel Moyolema, desarrollador full-stack y de datos en Ambato, Ecuador: APIs con FastAPI, React, ETL y Machine Learning, y proyectos freelance para empresas." />
     <meta name="twitter:image" content="%REACT_APP_SITE_URL%/og-image.png" />
     <meta name="twitter:image:alt" content="Daniel Moyolema, Desarrollador Full-Stack" />
 
@@ -48,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
     />
 
     <!-- Datos estructurados: https://developers.google.com/search/docs/appearance/structured-data/profile-page -->
@@ -78,7 +91,7 @@
           "@id": "%REACT_APP_SITE_URL%/#person",
           "name": "Daniel Moyolema",
           "alternateName": "Luis Daniel Moyolema Torres",
-          "jobTitle": "Desarrollador Full-Stack",
+          "jobTitle": "Desarrollador full-stack y de datos",
           "url": "%REACT_APP_SITE_URL%/",
           "image": "%REACT_APP_SITE_URL%/og-image.png",
           "address": { "@type": "PostalAddress", "addressCountry": "EC" },

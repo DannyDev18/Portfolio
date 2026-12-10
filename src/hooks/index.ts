@@ -2,86 +2,9 @@
  * Hooks reutilizables
  */
 
-import { useEffect, useRef, useState } from 'react';
-import { throttle } from '../utils';
+import { useEffect } from 'react';
 import { ENV } from '../config/env';
 import seo from '../config/seo.json';
-
-/**
- * Marca un elemento como visible la primera vez que entra en el viewport.
- * Si el navegador no soporta IntersectionObserver (p. ej. en tests), se muestra directamente.
- */
-export const useScrollAnimation = <T extends HTMLElement = HTMLElement>(threshold = 0.1) => {
-  const elementRef = useRef<T>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const element = elementRef.current;
-    if (!element) return;
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return [elementRef, isVisible] as const;
-};
-
-/** Efecto de máquina de escribir */
-export const useTypingAnimation = (text: string, speed = 100, startDelay = 0) => {
-  const [displayedText, setDisplayedText] = useState('');
-
-  useEffect(() => {
-    let index = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    setDisplayedText('');
-
-    const typeNext = () => {
-      index += 1;
-      setDisplayedText(text.slice(0, index));
-      if (index < text.length) timer = setTimeout(typeNext, speed);
-    };
-
-    timer = setTimeout(typeNext, startDelay);
-    return () => clearTimeout(timer);
-  }, [text, speed, startDelay]);
-
-  return displayedText;
-};
-
-/** Dirección del scroll: 'up' | 'down' | null */
-export const useScrollDirection = (minDelta = 10) => {
-  const [scrollDirection, setScrollDirection] = useState<'up' | 'down' | null>(null);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    const handleScroll = throttle(() => {
-      const scrollY = window.scrollY;
-      if (Math.abs(scrollY - lastScrollY.current) < minDelta) return;
-      setScrollDirection(scrollY > lastScrollY.current ? 'down' : 'up');
-      lastScrollY.current = scrollY;
-    }, 100);
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [minDelta]);
-
-  return scrollDirection;
-};
 
 const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

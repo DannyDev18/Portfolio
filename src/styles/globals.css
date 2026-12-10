@@ -1,116 +1,200 @@
 /**
- * Global styles optimized for Tailwind CSS
- * Contains only essential custom properties and base styles that Tailwind doesn't cover
+ * Estilos globales. Los colores son variables CSS (canales RGB) que cambian con
+ * el tema; tailwind.config.js las expone como clases (bg-paper, text-ink, bg-area-data...).
  */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom CSS Properties - Used by Tailwind config */
-:root {
-  /* Custom Gradients - Referenced in Tailwind config */
-  --gradient-dark: linear-gradient(135deg, 
-    #000000 0%, 
-    #0a0a0a 25%, 
-    #1a1a1a 50%, 
-    #0f0f0f 75%, 
-    #000000 100%);
+@layer base {
+  /*
+   * Identidad: negro + blanco + un solo acento cian (#64ffda). El tema oscuro es el
+   * predeterminado; el claro usa el mismo sistema con un cian más profundo para contraste.
+   * Las variables --area-* y --marigold existen por compatibilidad y apuntan al acento:
+   * el sitio es deliberadamente monocromo con un único color.
+   */
+  :root {
+    --paper: 250 250 250;
+    --surface: 255 255 255;
+    --raised: 243 244 246;
+    --line: 228 228 231;
+    --ink: 10 10 11;
+    --ink-soft: 72 72 80;
+    --ink-muted: 113 113 122;
+    --accent: 13 148 136;
+    --accent-hover: 15 118 110;
+    --accent-soft: 220 247 242;
+    --accent-contrast: 255 255 255;
+    --marigold: var(--accent);
+    --marigold-soft: var(--accent-soft);
+    --marigold-ink: var(--accent-hover);
+    --shadow: 10 10 11;
+    --status: 22 163 74;
 
-  /* Card Gradients */
-  --gradient-card: linear-gradient(145deg, 
-    rgba(255, 255, 255, 0.08) 0%, 
-    rgba(255, 255, 255, 0.05) 50%, 
-    rgba(255, 255, 255, 0.02) 100%);
+    --area-frontend: var(--accent);
+    --area-backend: var(--accent);
+    --area-data: var(--accent);
+    --area-ml: var(--accent);
+    --area-database: var(--status);
+    --area-mobile: var(--accent);
+    --area-desktop: var(--accent);
+    --area-devops: var(--accent);
+    --area-integrations: var(--accent);
+    --area-game: var(--accent);
 
-  --gradient-card-dark: linear-gradient(145deg, 
-    #1a1a1a 0%, 
-    #2d2d2d 25%, 
-    #242424 50%, 
-    #1f1f1f 75%, 
-    #1a1a1a 100%);
+    color-scheme: light;
+  }
 
-  --gradient-accent-gray: linear-gradient(135deg, 
-    #404040 0%, 
-    #525252 50%, 
-    #606060 100%);
+  .dark {
+    --paper: 9 9 11;
+    --surface: 18 18 21;
+    --raised: 28 28 32;
+    --line: 39 39 44;
+    --ink: 244 244 245;
+    --ink-soft: 168 168 176;
+    --ink-muted: 120 120 130;
+    --accent: 100 255 218;
+    --accent-hover: 140 255 229;
+    --accent-soft: 16 40 36;
+    --accent-contrast: 9 9 11;
+    --shadow: 0 0 0;
+    --status: 74 222 128;
 
-  --gradient-secondary-gray: linear-gradient(135deg, 
-    #2a2a2a 0%, 
-    #3a3a3a 50%, 
-    #2f2f2f 100%);
+    color-scheme: dark;
+  }
 
-  --gradient-radial-light: radial-gradient(
-    circle at 30% 70%,
-    rgba(255, 255, 255, 0.03) 0%,
-    transparent 50%
-  );
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-  --gradient-radial-accent: radial-gradient(
-    circle at 70% 30%,
-    rgba(255, 255, 255, 0.02) 0%,
-    transparent 60%
-  );
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* Brillo cian muy tenue arriba (estático: no repinta al hacer scroll) */
+    background-image: radial-gradient(70rem 32rem at 50% -12rem, rgb(var(--accent) / 0.07), transparent 70%);
+    background-repeat: no-repeat;
+    font-size: 15px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* Transición suave solo al cambiar de tema (la clase se pone y se quita en useTheme) */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-contrast;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
-/* Base Styles - Essential resets and configurations */
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  scrollbar-width: thin;
-  scrollbar-color: #404040 #1a1a1a;
+@layer components {
+  /* Contenedor de página: mismo ancho y márgenes en todo el sitio */
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-200 active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-accent font-semibold text-accent-contrast hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent;
+  }
+
+  .btn-ghost {
+    @apply btn px-3 text-ink-soft hover:bg-raised hover:text-ink;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-soft;
+  }
+
+  /* Chip de tecnología: neutro; el acento solo aparece al pasar el cursor */
+  .chip-area {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-raised/60 px-2.5 py-0.5 text-xs font-medium text-ink-soft transition-colors;
+  }
+
+  .chip-area:hover {
+    @apply border-accent/40 text-accent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+
+  .link {
+    @apply font-medium text-accent underline-offset-4 hover:underline;
+  }
+
+  /* Titular de sección */
+  .section-title {
+    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+  }
+
+  /*
+   * Aparición al entrar en pantalla (hook useReveal / componente Reveal).
+   * El estado oculto solo se aplica cuando hay JS y movimiento permitido.
+   */
+  .motion-ok [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .motion-ok [data-reveal='left'] {
+    transform: translateX(-36px);
+  }
+
+  .motion-ok [data-reveal='right'] {
+    transform: translateX(36px);
+  }
+
+  .motion-ok [data-reveal='scale'] {
+    transform: scale(0.94);
+  }
+
+  .motion-ok [data-reveal][data-inview='true'] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-* {
-  box-sizing: border-box;
+/* El panel de detalle usa <dialog>; el fondo se oscurece sin desenfoques costosos */
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
 }
 
-body {
-  margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  color: #ffffff;
-  background: #000000;
-  background-image: var(--gradient-dark);
-  background-attachment: fixed;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-
-/* Custom scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #404040;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #525252;
-}
-
-/* Selection styling */
-::selection {
-  background-color: #64ffda;
-  color: #000000;
-}
-
-/* Focus styles */
-:focus-visible {
-  outline: 2px solid #64ffda;
-  outline-offset: 2px;
-}
-
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

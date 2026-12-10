@@ -4,6 +4,9 @@
 
 export type ProjectCategory = 'web' | 'backend' | 'ai' | 'desktop' | 'game';
 
+/** Para quién se hizo el proyecto */
+export type ProjectContext = 'freelance' | 'academic' | 'personal';
+
 export interface Project {
   id: string;
   title: string;
@@ -11,6 +14,7 @@ export interface Project {
   shortDescription: string;
   image: string;
   category: ProjectCategory;
+  context?: ProjectContext;
   tags: string[];
   technologies: string[];
   features?: string[];
@@ -26,19 +30,6 @@ export interface Project {
   completedDate: string;
 }
 
-export type TechnologyCategory = 'frontend' | 'backend' | 'database' | 'devtools';
-
-export type ProficiencyLevel = 'beginner' | 'intermediate' | 'advanced' | 'expert';
-
-export interface Technology {
-  id: string;
-  name: string;
-  icon: string;
-  category: TechnologyCategory;
-  proficiency: ProficiencyLevel;
-  color?: string;
-}
-
 export interface Certification {
   id: string;
   title: string;
@@ -48,7 +39,8 @@ export interface Certification {
   credentialId?: string;
   hours?: number;
   skills: string[];
-  icon: string;
+  /** Miniatura de la primera página del certificado */
+  image: string;
   pdfUrl: string;
   pdfFilename: string;
 }
@@ -61,6 +53,8 @@ export interface Hackathon {
   date: string;
   /** Puesto obtenido o "Participante" */
   result: string;
+  /** Resumen en una frase de lo que se construyó */
+  summary: string;
   role: string;
   teamSize?: number;
   project: {
@@ -86,6 +80,34 @@ export type TechArea =
   | 'devops'
   | 'integrations'
   | 'game';
+
+/** Grupo de habilidades curado a mano para "Sobre mí" y la portada */
+export interface SkillArea {
+  area: TechArea;
+  /** Qué hago con este grupo, en una frase */
+  summary: string;
+  /** Nombres tal como aparecen en TECH_AREA_ENTRIES */
+  skills: string[];
+}
+
+export interface Experience {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
+  /** Proyectos de PROJECTS relacionados con esta experiencia */
+  projectIds: string[];
+}
+
+export interface Education {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  status: string;
+  subjects: string[];
+}
 
 export interface NavItem {
   id: string;
