@@ -28,7 +28,7 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   size = 40,
   color = '#64ffda', // accent-cyan
   className = '',
-  message = 'Loading...'
+  message = 'Cargando...'
 }) => {
   return (
     <div 

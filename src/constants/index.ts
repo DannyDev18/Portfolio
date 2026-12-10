@@ -1,11 +1,11 @@
 /**
- * Application constants and configuration
- * This file contains all static data and configuration values
+ * Datos estáticos y configuración del portafolio
  */
 
-import { NavItem, Technology, Project } from '../types';
+import { Certification, NavItem, Project, Technology } from '../types';
+import { ENV } from '../config/env';
 
-// Import technology icons
+// Iconos de tecnologías
 import htmlIcon from '../assets/images/html.png';
 import cssIcon from '../assets/images/css.png';
 import javascriptIcon from '../assets/images/javascript.png';
@@ -16,23 +16,45 @@ import mongodbIcon from '../assets/images/mongo.png';
 import postgresqlIcon from '../assets/images/postgresql.png';
 import gitIcon from '../assets/images/git.png';
 import sqlServerIcon from '../assets/images/sql_server.png';
-import juegocelula from '../assets/images/juegocelula.jpg';
-import farmacia from '../assets/images/ProjectoFarmacia.jpg';
-import frontend from '../assets/images/frontend.png';
-import backend from '../assets/images/Backend.png';
-import portafolio from '../assets/images/portafolio.png';
 import pythonIcon from '../assets/images/python.png';
-import dockerIcon from  '../assets/images/docker.png';
-import fastApiIcon from '../assets/images/fastapiIcon.png'
-// Import project images
-import monketypeImage from '../assets/images/monketype.png';
-import grillFrontend from '../assets/images/grill_frontend.png'
-import grillBackend from '../assets/images/backend_grill.jpg'
+import dockerIcon from '../assets/images/docker.png';
+import fastApiIcon from '../assets/images/fastapiIcon.png';
+
+// Imágenes de proyectos
+import monkeytypeImage from '../assets/images/monketype.webp';
+import backendImage from '../assets/images/Backend.webp';
+import frontendImage from '../assets/images/frontend.webp';
+import godotGameImage from '../assets/images/juegocelula.webp';
+import hospitalImage from '../assets/images/ProjectoFarmacia.webp';
+import portfolioImage from '../assets/images/portafolio.webp';
+import grillBackendImage from '../assets/images/backend_grill.webp';
+import grillFrontendImage from '../assets/images/grill_frontend.webp';
+
+// Documentos
 import resumePDF from '../assets/documents/CV_Daniel Moyolema.pdf';
-// WhatsApp configuration
-export const WHATSAPP_CONFIG = {
-  number: '593988162040',
-  message: `Hola Daniel, he revisado tu portafolio y me ha impresionado tu trabajo como desarrollador de software. Estoy interesado/a en explorar una colaboración profesional.
+import cloudComputingPDF from '../assets/documents/Cloud Computing.pdf';
+import pythonCertificatePDF from '../assets/documents/python Certificate.pdf';
+import scrumCertificatePDF from '../assets/documents/Scrum Certificate.pdf';
+
+// Información personal
+export const PERSONAL_INFO = {
+  name: 'Daniel Moyolema',
+  title: 'Desarrollador Full-Stack',
+  location: 'Ecuador',
+  phone: `+${ENV.whatsappNumber}`,
+  email: ENV.contactEmail,
+  siteUrl: ENV.siteUrl,
+  bio: 'Desarrollador Full-Stack apasionado por las tecnologías web modernas. Construyo aplicaciones escalables y centradas en el usuario con React, TypeScript, ASP.NET Core, FastAPI y bases de datos SQL y NoSQL. Siempre aprendiendo y buscando resolver problemas complejos.',
+  resume: resumePDF as string,
+  resumeFilename: 'CV_Daniel_Moyolema.pdf',
+  social: {
+    linkedin: 'https://www.linkedin.com/in/dannydevlp/',
+    github: 'https://github.com/DannyDev18',
+  },
+} as const;
+
+// WhatsApp
+const DEFAULT_WHATSAPP_MESSAGE = `Hola Daniel, he revisado tu portafolio y me interesa tu trabajo como desarrollador de software. Me gustaría explorar una colaboración profesional.
 
 Tipo de proyecto:
 [ ] Desarrollo de aplicación/software
@@ -43,402 +65,277 @@ Tipo de proyecto:
 Detalles técnicos:
 • Stack tecnológico preferido: ____________
 • Alcance estimado: ____________
-• Timeline tentativo: ____________
+• Tiempo tentativo: ____________
 
-¿Tendrías disponibilidad para una breve reunión la próxima semana para discutir los requerimientos técnicos?`,
-  formatMessage: (customMessage?: string) => {
-    const message = customMessage || WHATSAPP_CONFIG.message;
-    return `https://wa.me/${WHATSAPP_CONFIG.number}?text=${encodeURIComponent(message)}`;
-  }
+¿Tendrías disponibilidad para una breve reunión y conversar sobre los requerimientos?`;
+
+export const WHATSAPP_CONFIG = {
+  number: ENV.whatsappNumber,
+  message: DEFAULT_WHATSAPP_MESSAGE,
+  url: (customMessage?: string) =>
+    `https://wa.me/${ENV.whatsappNumber}?text=${encodeURIComponent(customMessage ?? DEFAULT_WHATSAPP_MESSAGE)}`,
 } as const;
 
-// Personal information
-export const PERSONAL_INFO = {
-  name: 'Daniel Moyolema',
-  title: 'Full-Stack Developer',
-  whatsapp: '+593988162040',
-  phone: '+593988162040',
-  location: 'Ecuador',
-  bio: `Passionate full-stack developer with expertise in modern web technologies. 
-        I create scalable, user-focused applications using React, .NET, and various databases. 
-        Always eager to learn new technologies and solve complex problems.`,
-    resume: resumePDF,
-  social: {
-    linkedin: 'https://www.linkedin.com/in/dannydevlp/',
-    github: 'https://github.com/daniel-devlp',
-    twitter: '', // TODO: Add if available
-    portfolio: 'https://your-portfolio.com' // TODO: Update with real URL
-  }
-} as const;
-
-// Navigation configuration
+// Navegación
 export const NAVIGATION_ITEMS: NavItem[] = [
-  {
-    id: 'home',
-    label: 'Home',
-    path: '/'
-  },
-  {
-    id: 'about',
-    label: 'About',
-    path: '/about'
-  },
-  {
-    id: 'projects',
-    label: 'Projects',
-    path: '/projects'
-  },
-  {
-    id: 'contact',
-    label: 'Contact',
-    path: '/contact'
-  }
+  { id: 'home', label: 'Inicio', path: '/' },
+  { id: 'about', label: 'Sobre mí', path: '/about' },
+  { id: 'projects', label: 'Proyectos', path: '/projects' },
+  { id: 'certifications', label: 'Certificaciones', path: '/certifications' },
+  { id: 'contact', label: 'Contacto', path: '/contact' },
 ];
 
-// Technologies/Skills data
+// Tecnologías
+export const TECHNOLOGY_CATEGORY_LABELS = {
+  frontend: 'Frontend',
+  backend: 'Backend',
+  database: 'Bases de datos',
+  devtools: 'Herramientas',
+} as const;
+
+export const PROFICIENCY_LABELS = {
+  beginner: 'Básico',
+  intermediate: 'Intermedio',
+  advanced: 'Avanzado',
+  expert: 'Experto',
+} as const;
+
 export const TECHNOLOGIES: Technology[] = [
-  {
-    id: 'html',
-    name: 'HTML5',
-    icon: htmlIcon,
-    category: 'frontend',
-    proficiency: 'advanced',
-    color: '#E34F26'
-  },
-  {
-    id: 'css',
-    name: 'CSS3',
-    icon: cssIcon,
-    category: 'frontend',
-    proficiency: 'advanced',
-    color: '#1572B6'
-  },
-  {
-    id: 'javascript',
-    name: 'JavaScript',
-    icon: javascriptIcon,
-    category: 'frontend',
-    proficiency: 'advanced',
-    color: '#F7DF1E'
-  },
-  {
-    id: 'typescript',
-    name: 'TypeScript',
-    icon: typescriptIcon,
-    category: 'frontend',
-    proficiency: 'intermediate',
-    color: '#3178C6'
-  },
-  {
-    id: 'react',
-    name: 'React',
-    icon: reactIcon,
-    category: 'frontend',
-    proficiency: 'advanced',
-    color: '#61DAFB'
-  },
-  {
-    id: 'aspnet',
-    name: 'ASP.NET',
-    icon: aspnetIcon,
-    category: 'backend',
-    proficiency: 'intermediate',
-    color: '#512BD4'
-  },
-  {
-    id: 'mongodb',
-    name: 'MongoDB',
-    icon: mongodbIcon,
-    category: 'database',
-    proficiency: 'intermediate',
-    color: '#47A248'
-  },
-  {
-    id: 'postgresql',
-    name: 'PostgreSQL',
-    icon: postgresqlIcon,
-    category: 'database',
-    proficiency: 'intermediate',
-    color: '#336791'
-  },
-  {
-    id: 'sqlserver',
-    name: 'SQL Server',
-    icon: sqlServerIcon,
-    category: 'database',
-    proficiency: 'intermediate',
-    color: '#CC2927'
-  },
- 
-  {
-    id: 'git',
-    name: 'Git',
-    icon: gitIcon,
-    category: 'devtools',
-    proficiency: 'advanced',
-    color: '#F05032'
-  },
-  {
-    id: 'python',
-    name: 'Python',
-    icon: pythonIcon,
-    category: 'backend',
-    proficiency: 'intermediate',
-    color: '#3776AB'
-  },
-  {
-    id: 'docker',
-    name: 'Docker',
-    icon: dockerIcon,
-    category: 'devtools',
-    proficiency: 'intermediate',
-    color: '#F05032'
-  },
-  {
-    id: 'fastapi',
-    name: 'FastAPI',
-    icon: fastApiIcon, 
-    category: 'backend',
-    proficiency: 'intermediate',
-    color: '#009688'
-}
+  { id: 'html', name: 'HTML5', icon: htmlIcon, category: 'frontend', proficiency: 'advanced', color: '#E34F26' },
+  { id: 'css', name: 'CSS3', icon: cssIcon, category: 'frontend', proficiency: 'advanced', color: '#1572B6' },
+  { id: 'javascript', name: 'JavaScript', icon: javascriptIcon, category: 'frontend', proficiency: 'advanced', color: '#F7DF1E' },
+  { id: 'typescript', name: 'TypeScript', icon: typescriptIcon, category: 'frontend', proficiency: 'intermediate', color: '#3178C6' },
+  { id: 'react', name: 'React', icon: reactIcon, category: 'frontend', proficiency: 'advanced', color: '#61DAFB' },
+  { id: 'aspnet', name: 'ASP.NET Core', icon: aspnetIcon, category: 'backend', proficiency: 'intermediate', color: '#512BD4' },
+  { id: 'python', name: 'Python', icon: pythonIcon, category: 'backend', proficiency: 'intermediate', color: '#3776AB' },
+  { id: 'fastapi', name: 'FastAPI', icon: fastApiIcon, category: 'backend', proficiency: 'intermediate', color: '#009688' },
+  { id: 'mongodb', name: 'MongoDB', icon: mongodbIcon, category: 'database', proficiency: 'intermediate', color: '#47A248' },
+  { id: 'postgresql', name: 'PostgreSQL', icon: postgresqlIcon, category: 'database', proficiency: 'intermediate', color: '#336791' },
+  { id: 'sqlserver', name: 'SQL Server', icon: sqlServerIcon, category: 'database', proficiency: 'intermediate', color: '#CC2927' },
+  { id: 'git', name: 'Git', icon: gitIcon, category: 'devtools', proficiency: 'advanced', color: '#F05032' },
+  { id: 'docker', name: 'Docker', icon: dockerIcon, category: 'devtools', proficiency: 'intermediate', color: '#2496ED' },
 ];
 
-// Projects data
+// Proyectos
+export const PROJECT_CATEGORY_LABELS = {
+  web: 'Aplicaciones web',
+  backend: 'Backend / APIs',
+  game: 'Videojuegos',
+} as const;
+
 export const PROJECTS: Project[] = [
-  
   {
-    id: 'monkeytype-clone',
-    title: 'MonkeyType Clone',
-    description: `A faithful recreation of the popular MonkeyType typing test application. Built with vanilla 
-                  JavaScript to demonstrate core web development skills without relying on frameworks. Features 
-                  include multiple test modes, real-time WPM calculation, accuracy tracking, and a clean, 
-                  distraction-free interface that helps users improve their typing speed and accuracy.`,
-    shortDescription: 'Typing speed test application with real-time analytics.',
-    image: monketypeImage,
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Web App'],
-    liveUrl: 'https://zippy-torrone-8b1b14.netlify.app/',
-    demoLink: 'https://zippy-torrone-8b1b14.netlify.app/',
-    githubUrl: 'https://github.com/daniel-devlp/monkeytype-clone',
-    githubLink: 'https://github.com/daniel-devlp/monkeytype-clone',
-    featured: true,
-    completedDate: '2023-12',
-    technologies: ['HTML5', 'CSS3', 'JavaScript'],
+    id: 'grill-backend',
+    title: 'Grill API: backend para restaurante',
+    description:
+      'API REST para la gestión de pedidos de un restaurante, construida con FastAPI y PostgreSQL siguiendo Clean Architecture (presentación, dominio e infraestructura). Incluye CRUD de productos con filtros, pedidos con múltiples ítems y cálculo automático del total, flujo de estados, borrado lógico e integración con WhatsApp para notificaciones.',
+    shortDescription: 'API REST con FastAPI, PostgreSQL y WhatsApp para gestionar pedidos de restaurante.',
+    image: grillBackendImage,
+    category: 'backend',
+    tags: ['FastAPI', 'Python', 'PostgreSQL', 'REST API', 'Docker'],
+    technologies: ['FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy', 'Pydantic', 'JWT', 'Docker', 'GitHub Actions'],
     features: [
-      'Multiple typing test modes',
-      'Real-time WPM calculation',
-      'Accuracy tracking',
-      'Customizable test length',
-      'Clean, distraction-free UI',
-      'Responsive design'
-    ]
+      'Arquitectura limpia por capas (Clean Architecture)',
+      'CRUD de productos con filtros por categoría y disponibilidad',
+      'Pedidos con múltiples ítems y cálculo automático del total',
+      'Estados del pedido: pendiente → procesando → enviado → entregado / cancelado',
+      'Borrado lógico (soft delete) en productos y pedidos',
+      'Generación de mensaje y enlace de WhatsApp por pedido',
+      'Validación con DTOs de Pydantic',
+      'Documentación automática con Swagger UI y ReDoc',
+      'Health check y logging estructurado',
+      'Configuración con pydantic-settings y despliegue con Docker',
+    ],
+    githubUrl: 'https://github.com/DannyDev18/backend-grill',
+    featured: true,
+    completedDate: '2025-12',
   },
   {
-    id: 'project-final',
-    title: 'Facturation Project - Backend',
-    description: `Backend for the final course project in Web Development, implemented with C# and ASP.NET Core. Includes modules for invoicing, payments, product and image management, as well as authentication and role management. Features migrations for key entities and services for validations, logging, and transactional handling.`,
-    shortDescription: 'ASP.NET Core backend with invoicing, payments, and user management.',
-    image: backend,
-    tags: ['C#', 'ASP.NET Core', 'Payments', 'Cloudinary', 'API'],
+    id: 'grill-frontend',
+    title: 'Grill UI: pedidos para restaurante',
+    description:
+      'Interfaz moderna y responsiva para pedidos de restaurante, desarrollada con React, TypeScript y Tailwind CSS. Incluye catálogo con filtros por categoría, carrito en tiempo real, checkout y reservas con validación, y consume la API de Grill para crear pedidos y generar el enlace de WhatsApp automáticamente.',
+    shortDescription: 'UI de pedidos con React, Tailwind CSS y carrito en tiempo real.',
+    image: grillFrontendImage,
+    category: 'web',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX'],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'React Hook Form', 'Zod', 'Axios', 'Vite'],
+    features: [
+      'Catálogo de productos con imágenes, precios y botón de agregar al carrito',
+      'Carrito en tiempo real (cantidades, total y eliminación)',
+      'Filtros por categoría: entradas, principales y postres',
+      'Checkout y reservas validados con React Hook Form + Zod',
+      'Integración con la API: listado de productos y creación de pedidos',
+      'Enlace de WhatsApp generado automáticamente al crear el pedido',
+      'Estados de carga y error al consumir la API',
+      'Componentes reutilizables y diseño responsivo',
+    ],
+    githubUrl: 'https://github.com/DannyDev18/Frontend-grill',
+    featured: true,
+    completedDate: '2025-12',
+  },
+  {
+    id: 'billing-backend',
+    title: 'Sistema de facturación: backend',
+    description:
+      'Backend del proyecto final de Desarrollo Web, implementado con C# y ASP.NET Core. Incluye módulos de facturación, pagos, productos e imágenes, además de autenticación y gestión de roles con Identity, migraciones de Entity Framework y servicios de validación, logging y manejo transaccional.',
+    shortDescription: 'Backend en ASP.NET Core con facturación, pagos y gestión de usuarios.',
+    image: backendImage,
+    category: 'backend',
+    tags: ['C#', 'ASP.NET Core', 'Entity Framework', 'API'],
+    technologies: ['C#', 'ASP.NET Core', 'Entity Framework', 'SQL Server', 'Cloudinary'],
+    features: [
+      'Facturación automatizada con endpoints y DTOs',
+      'Sistema de pagos con entidades Payment y PaymentMethod',
+      'Gestión de imágenes con Cloudinary',
+      'Validaciones, logging y manejo transaccional',
+      'Gestión de roles integrada con Identity',
+    ],
     githubUrl: 'https://github.com/DannyDev18/ProjectFinal',
-    githubLink: 'https://github.com/DannyDev18/ProjectFinal',
     featured: true,
     completedDate: '2025-12',
-    technologies: ['C#', 'ASP.NET Core', 'Entity Framework', 'Cloudinary', 'SQL Server'],
-    features: [
-      'Automated invoicing with endpoints and DTOs',
-      'Payments system with Payment and PaymentMethod entities',
-      'Image management via Cloudinary',
-      'Validation, logging, and transactional handling',
-      'Role management integrated with Identity'
-    ]
   },
   {
-    id: 'frontend-proyecto-final',
-    title: 'Facturation Project - Frontend',
-    description: `Frontend for the final course project, focused on user experience and typed components. Developed primarily in TypeScript (≈59.5%) and CSS (≈40.3%), designed to consume backend APIs and ensure consistent UI/UX.`,
-    shortDescription: 'TypeScript frontend with typed components and CSS styling.',
-    image: frontend,
-    tags: ['TypeScript', 'CSS', 'Frontend', 'UI'],
+    id: 'billing-frontend',
+    title: 'Sistema de facturación: frontend',
+    description:
+      'Frontend del proyecto final de Desarrollo Web, enfocado en la experiencia de usuario y en componentes tipados con TypeScript. Consume la API del backend de facturación y mantiene una interfaz consistente y responsiva.',
+    shortDescription: 'Frontend en TypeScript con componentes tipados para el sistema de facturación.',
+    image: frontendImage,
+    category: 'web',
+    tags: ['TypeScript', 'CSS', 'Frontend'],
+    technologies: ['TypeScript', 'CSS3', 'HTML5'],
+    features: [
+      'Componentes tipados para una UI consistente',
+      'Estilos organizados y diseño responsivo',
+      'Consumo de la API REST del backend',
+      'Estructura pensada para mantenimiento y escalabilidad',
+    ],
     githubUrl: 'https://github.com/DannyDev18/FrontEndProyectoFinal',
-    githubLink: 'https://github.com/DannyDev18/FrontEndProyectoFinal',
-    featured: true,
+    featured: false,
     completedDate: '2025-06',
-    technologies: ['TypeScript', 'CSS', 'HTML', 'Framework (configurable)'],
-    features: [
-      'Typed TypeScript components for consistent UI',
-      'Organized CSS styling with responsive design',
-      'Ready to consume backend APIs',
-      'Structure optimized for maintenance and scalability'
-    ]
   },
   {
-    id: 'juego-godot',
-    title: 'Godot Game',
-    description: `Collaborator in Game developed in Godot using GDScript, with organized scenes, scripts, and assets. Private repository, 100% GDScript.`,
-    shortDescription: 'Godot game developed in GDScript.',
-    image: juegocelula,
-    tags: ['Godot', 'GDScript', 'Game'],
-    githubUrl: 'https://github.com/Papuxking/JuegoGodot',
-    githubLink: 'https://github.com/Papuxking/JuegoGodot',
-    featured: true,
-    completedDate: '2025-12',
-    technologies: ['Godot', 'GDScript'],
-    features: [
-      'Game logic implemented in GDScript',
-      'Scenes and assets organized for Godot',
-      'Basic mechanics: player, enemies, and collisions'
-    ]
-  },
-  {
-    id: 'hospital-management-solution',
-    title: 'Hospital Management Solution',
-    description: `Distributed hospital management system built with ASP.NET Core MVC, designed to connect multiple medical centers through microservices. Private repository; includes controller documentation, DTO creation, and Swagger configuration.`,
-    shortDescription: 'Distributed hospital management',
-    image: farmacia,
-    tags: ['C#', 'ASP.NET Core', 'Microservices', 'Docker', 'Swagger'],
-    githubUrl: 'https://github.com/DannyDev18/Gestion-Farmacia',
-    githubLink: 'https://github.com/DannyDev18/Gestion-Farmacia',
-    featured: true,
-    completedDate: '2025-04',
+    id: 'hospital-management',
+    title: 'Sistema de gestión hospitalaria',
+    description:
+      'Sistema distribuido de gestión hospitalaria construido con ASP.NET Core MVC, diseñado para conectar varios centros médicos mediante microservicios. Incluye documentación de controladores, DTOs y configuración de Swagger.',
+    shortDescription: 'Gestión hospitalaria distribuida con microservicios en ASP.NET Core.',
+    image: hospitalImage,
+    category: 'backend',
+    tags: ['C#', 'ASP.NET Core', 'Microservicios', 'Docker', 'Swagger'],
     technologies: ['C#', 'ASP.NET Core', 'SQL Server', 'Docker', 'JavaScript'],
     features: [
-      'Documented controllers and DTOs for CRUD operations',
-      'Swagger/OpenAPI configuration',
-    ]
+      'Controladores y DTOs documentados para operaciones CRUD',
+      'Configuración de Swagger/OpenAPI',
+      'Arquitectura de microservicios entre centros médicos',
+    ],
+    githubUrl: 'https://github.com/DannyDev18/Gestion-Farmacia',
+    featured: false,
+    completedDate: '2025-04',
+  },
+  {
+    id: 'godot-game',
+    title: 'Videojuego en Godot',
+    description:
+      'Colaboración en un videojuego desarrollado en Godot con GDScript, con escenas, scripts y recursos organizados. Repositorio privado.',
+    shortDescription: 'Videojuego desarrollado en Godot con GDScript.',
+    image: godotGameImage,
+    category: 'game',
+    tags: ['Godot', 'GDScript', 'Videojuego'],
+    technologies: ['Godot', 'GDScript'],
+    features: [
+      'Lógica de juego implementada en GDScript',
+      'Escenas y recursos organizados para Godot',
+      'Mecánicas básicas: jugador, enemigos y colisiones',
+    ],
+    isPrivate: true,
+    featured: false,
+    completedDate: '2025-12',
   },
   {
     id: 'portfolio',
-    title: 'Portfolio',
-    description: `Personal portfolio website to showcase projects, skills, and contact information. Built primarily with TypeScript (≈93%) and optimized for presenting work and linking to repositories.`,
-    shortDescription: 'Personal portfolio showcasing projects and contact info.',
-    image: portafolio,
-    tags: ['TypeScript', 'Web', 'Portfolio'],
-    githubUrl: 'https://github.com/DannyDev18/Portfolio',
-    githubLink: 'https://github.com/DannyDev18/Portfolio',
-    featured: true,
-    completedDate: '2025-11',
-    technologies: ['TypeScript', 'JavaScript', 'CSS', 'HTML'],
+    title: 'Portafolio personal',
+    description:
+      'Este sitio: portafolio personal para presentar proyectos, habilidades y certificaciones. Construido con React, TypeScript y Tailwind CSS, con carga diferida de páginas, animaciones accesibles y configuración por variables de entorno.',
+    shortDescription: 'Portafolio con proyectos, habilidades, certificaciones y contacto.',
+    image: portfolioImage,
+    category: 'web',
+    tags: ['React', 'TypeScript', 'Tailwind CSS'],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS'],
     features: [
-      'Project listings with descriptions and repository links',
-      'Contact section and links to social profiles',
-      'Responsive design with performance focus'
-    ]
+      'Proyectos con filtros, búsqueda y ordenamiento',
+      'Certificaciones descargables',
+      'Diseño responsivo enfocado en rendimiento y accesibilidad',
+    ],
+    liveUrl: ENV.siteUrl,
+    githubUrl: 'https://github.com/DannyDev18/Portfolio',
+    featured: false,
+    completedDate: '2026-12',
   },
   {
-    id: 'backendGrill',
-    title: 'Grill API - Backend Restaurant System',
-    description: `API REST robusta para gestión de pedidos de grill/restaurante, construida con FastAPI y PostgreSQL. Arquitectura limpia en capas (Clean Architecture) que separa presentación, dominio e infraestructura. Incluye CRUD de productos con filtros por categoría y disponibilidad, creación de pedidos con múltiples items y cálculo automático de total, cambio de estados (pendiente → procesando → enviado → entregado), borrado lógico (soft delete) en productos y pedidos, e integración con WhatsApp para notificaciones automáticas. Validación de datos con DTOs y Pydantic, logging estructurado, health check, y documentación automática con Swagger UI.`,
-    shortDescription: 'API REST con FastAPI, PostgreSQL y WhatsApp para gestión de pedidos de restaurante.',
-    image: grillBackend, // Imagen del diagrama de arquitectura del backend
-    tags: ['FastAPI', 'Python', 'PostgreSQL', 'REST API', 'Docker'],
-    githubUrl: 'https://github.com/DannyDev18/backend-grill',
-    githubLink: 'https://github.com/DannyDev18/backend-grill',
-    featured: true,
-    completedDate: '2025-12',
-    technologies: [
-        'FastAPI',
-        'Python 3.10+',
-        'PostgreSQL',
-        'SQLAlchemy',
-        'Pydantic',
-        'Uvicorn',
-        'JWT',
-        'Docker',
-        'WhatsApp API',
-        'GitHub Actions'
-    ],
+    id: 'typing-test',
+    title: 'Test de mecanografía (clon de MonkeyType)',
+    description:
+      'Aplicación de test de velocidad de escritura inspirada en MonkeyType, construida con JavaScript puro para practicar los fundamentos del desarrollo web sin frameworks. Calcula las PPM en tiempo real, mide la precisión y ofrece una interfaz limpia y sin distracciones.',
+    shortDescription: 'Test de velocidad de escritura con métricas en tiempo real.',
+    image: monkeytypeImage,
+    category: 'web',
+    tags: ['HTML5', 'CSS3', 'JavaScript'],
+    technologies: ['HTML5', 'CSS3', 'JavaScript'],
     features: [
-        'Arquitectura limpia por capas (Clean Architecture)',
-        'CRUD completo de productos con filtros (categoría, disponibilidad)',
-        'Creación de pedidos con múltiples items y cálculo automático de total',
-        'Cambio de estados del pedido (pendiente → procesando → enviado → entregado → cancelado)',
-        'Borrado lógico (soft delete) con campo "activo"',
-        'Integración con WhatsApp: generación de mensaje y link para pedidos',
-        'DTOs con validación Pydantic para entrada/salida',
-        'Documentación automática con Swagger UI (/docs) y ReDoc (/redoc)',
-        'Health check endpoint (/health) y logging estructurado',
-        'Estadísticas de pedidos para administración',
-        'Manejo de errores consistente con códigos HTTP (400, 404, 500)',
-        'Variables de entorno con pydantic-settings',
-        'Preparado para despliegue con Docker'
-    ]
-},
-{
-    id: 'frontendGrill',
-    title: 'Grill UI - Restaurant Ordering Frontend',
-    description: `Interfaz de usuario moderna y responsiva para sistema de pedidos de restaurante, desarrollada con React y TypeScript. UI limpia con Tailwind CSS que incluye grid de productos con imágenes, precios y botón "Agregar al carrito", carrito de compras en tiempo real (useState), formulario de checkout y reserva, filtros por categoría (Entradas, Principales, Postres), y vista previa móvil junto a versión desktop. Consume la API REST del backend Grill para mostrar productos, crear pedidos y generar link de WhatsApp automático para notificar al cliente.`,
-    shortDescription: 'UI moderna para pedidos de restaurante con React, Tailwind CSS y carrito en tiempo real.',
-    image: grillFrontend, // Imagen del mockup UI del frontend
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX', 'Responsive'],
-    githubUrl: 'https://github.com/DannyDev18/Frontend-grill',
-    githubLink: 'https://github.com/DannyDev18/Frontend-grill',
-    featured: true,
-    completedDate: '2025-12',
-    technologies: [
-        'React 18',
-        'TypeScript',
-        'Tailwind CSS',
-        'React Hook Form',
-        'Zod',
-        'Axios',
-        'Vite',
-        'ESLint',
-        'Prettier'
+      'Cálculo de palabras por minuto en tiempo real',
+      'Seguimiento de precisión',
+      'Duración del test configurable',
+      'Interfaz limpia y responsiva',
     ],
-    features: [
-        'Grid de productos con imágenes, nombre, precio y botón "Agregar al carrito"',
-        'Carrito de compras en tiempo real con useState (cantidad, total, eliminar items)',
-        'Filtros por categoría: Entradas, Principales, Postres',
-        'Formulario de checkout con validación (React Hook Form + Zod)',
-        'Formulario de reserva (nombre, fecha, hora, comensales)',
-        'Integración con API backend: GET productos, POST pedido',
-        'Generación automática de link de WhatsApp al crear pedido',
-        'Diseño responsivo: vista desktop y vista móvil en una misma pantalla',
-        'Notificaciones de carga y error al consumir API',
-        'Componentes reutilizables (MenuItem, CartItem, CategoryFilter)',
-        'Paleta de colores cálida: terracota, crema, verde oscuro',
-        'Sombras suaves, bordes redondeados y diseño plano moderno'
-    ]
-}
-  
-  // TODO: Add more projects as they are completed
+    liveUrl: 'https://zippy-torrone-8b1b14.netlify.app/',
+    githubUrl: 'https://github.com/DannyDev18/Mecanografia',
+    featured: false,
+    completedDate: '2023-12',
+  },
 ];
 
-// Animation configuration
-export const ANIMATION_CONFIG = {
-  // Entrance animations
-  fadeInUp: {
-    duration: 0.6,
-    delay: 0.1,
-    easing: 'ease-out'
+// Certificaciones (datos tomados de los PDF en src/assets/documents)
+export const CERTIFICATIONS: Certification[] = [
+  {
+    id: 'python-unemi',
+    title: 'Python (Dominio Medio – Avanzado)',
+    issuer: 'Universidad Estatal de Milagro (UNEMI)',
+    issuedDate: '2025-12-21',
+    hours: 40,
+    skills: ['Python', 'POO', 'Decoradores y generadores', 'Consumo de APIs'],
+    icon: '🐍',
+    pdfUrl: pythonCertificatePDF,
+    pdfFilename: 'Certificado_Python_UNEMI.pdf',
   },
-  slideInLeft: {
-    duration: 0.8,
-    delay: 0.2,
-    easing: 'ease-out'
+  {
+    id: 'scrum-certjoin',
+    title: 'Scrum Foundations Certified Expert',
+    issuer: 'CertJOIN',
+    issuedDate: '2025-09-17',
+    credentialId: 'IgeY6yaX1u',
+    skills: ['Scrum', 'Metodologías ágiles', 'Trabajo en equipo'],
+    icon: '✅',
+    pdfUrl: scrumCertificatePDF,
+    pdfFilename: 'Certificado_Scrum_Foundations.pdf',
   },
-  slideInRight: {
-    duration: 0.8,
-    delay: 0.2,
-    easing: 'ease-out'
+  {
+    id: 'cloud-computing-google',
+    title: 'Cloud Computing',
+    issuer: 'Google Actívate',
+    issuedDate: '2025-05-21',
+    credentialId: '388189723',
+    skills: ['Cloud Computing', 'Infraestructura', 'Servicios en la nube'],
+    icon: '☁️',
+    pdfUrl: cloudComputingPDF,
+    pdfFilename: 'Certificado_Cloud_Computing.pdf',
   },
-  // Hover animations
-  scaleOnHover: {
-    duration: 0.3,
-    easing: 'ease-in-out'
-  },
-  // Stagger animations for lists
-  staggerChildren: {
-    duration: 0.1,
-    easing: 'ease-out'
-  }
-} as const;
+];
 
-// Breakpoints for responsive design
-export const BREAKPOINTS = {
-  mobile: '768px',
-  tablet: '1024px',
-  desktop: '1200px',
-  large: '1400px'
+// Estadísticas reales derivadas de los datos
+export const PORTFOLIO_STATS = {
+  projects: PROJECTS.length,
+  technologies: TECHNOLOGIES.length,
+  certifications: CERTIFICATIONS.length,
 } as const;

@@ -1,27 +1,33 @@
 /**
- * Type definitions for the portfolio application
- * This file contains all TypeScript interfaces and types used throughout the application
+ * Tipos compartidos del portafolio
  */
 
-// Project-related types
+export type ProjectCategory = 'web' | 'backend' | 'game';
+
 export interface Project {
   id: string;
   title: string;
   description: string;
-  shortDescription?: string;
+  shortDescription: string;
   image: string;
+  category: ProjectCategory;
   tags: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-  demoLink?: string;
-  githubLink?: string;
-  featured: boolean;
-  completedDate: string;
   technologies: string[];
   features?: string[];
+  /** URL de la demo desplegada */
+  liveUrl?: string;
+  /** URL del repositorio (omitir si es privado) */
+  githubUrl?: string;
+  isPrivate?: boolean;
+  featured: boolean;
+  /** Formato YYYY-MM */
+  completedDate: string;
 }
 
-// Technology/Skill types
+export type TechnologyCategory = 'frontend' | 'backend' | 'database' | 'devtools';
+
+export type ProficiencyLevel = 'beginner' | 'intermediate' | 'advanced' | 'expert';
+
 export interface Technology {
   id: string;
   name: string;
@@ -31,50 +37,22 @@ export interface Technology {
   color?: string;
 }
 
-export type TechnologyCategory = 
-  | 'frontend' 
-  | 'backend' 
-  | 'database' 
-  | 'devtools' 
-  ;
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  /** Formato YYYY-MM-DD */
+  issuedDate: string;
+  credentialId?: string;
+  hours?: number;
+  skills: string[];
+  icon: string;
+  pdfUrl: string;
+  pdfFilename: string;
+}
 
-export type ProficiencyLevel = 
-  | 'beginner' 
-  | 'intermediate' 
-  | 'advanced' 
-  | 'expert';
-
-// Navigation and UI types
 export interface NavItem {
   id: string;
   label: string;
   path: string;
-  external?: boolean;
-}
-
-// Contact form types
-export interface ContactForm {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-// Animation types
-export interface AnimationConfig {
-  duration: number;
-  delay?: number;
-  easing?: string;
-}
-
-// Theme types
-export interface ThemeColors {
-  primary: string;
-  secondary: string;
-  accent: string;
-  background: string;
-  surface: string;
-  text: string;
-  textSecondary: string;
-  border: string;
 }

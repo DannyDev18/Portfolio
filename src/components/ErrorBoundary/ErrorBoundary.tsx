@@ -1,17 +1,10 @@
 /**
- * Error Boundary Component
- * 
- * React Error Boundary to catch JavaScript errors anywhere in the component tree,
- * log those errors, and display a fallback UI instead of crashing the whole app.
- * 
- * Features:
- * - Catches and handles React component errors
- * - Provides user-friendly error messages
- * - Allows error recovery with retry functionality
- * - Logs errors for debugging
+ * Error Boundary: captura errores de render y muestra una UI de respaldo
+ * en lugar de dejar la aplicación en blanco.
  */
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { PERSONAL_INFO, WHATSAPP_CONFIG } from '../../constants';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -58,7 +51,6 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       errorInfo
     });
 
-    // Log error to console in development
     if (process.env.NODE_ENV === 'development') {
       console.error('Error caught by ErrorBoundary:', error);
       console.error('Error info:', errorInfo);
@@ -68,9 +60,6 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     if (this.props.onError) {
       this.props.onError(error, errorInfo);
     }
-
-    // TODO: Log to error reporting service in production
-    // Example: Sentry, LogRocket, etc.
   }
 
   /**
@@ -120,17 +109,17 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             </div>
             
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Oops! Something went wrong
+              ¡Ups! Algo salió mal
             </h2>
             
             <p className="text-text-secondary leading-relaxed mb-6">
-              We're sorry for the inconvenience. An unexpected error occurred while loading this page.
+              Lo sentimos, ocurrió un error inesperado al cargar esta página.
             </p>
 
             {/* Show error details in development */}
             {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="text-left mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
-                <summary className="cursor-pointer text-red-400 font-medium mb-2">Error Details (Development)</summary>
+                <summary className="cursor-pointer text-red-400 font-medium mb-2">Detalles del error (desarrollo)</summary>
                 <pre className="text-xs text-red-300 whitespace-pre-wrap overflow-auto max-h-32">
                   {this.state.error.toString()}
                   {this.state.errorInfo?.componentStack}
@@ -144,7 +133,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                 className="flex-1 px-6 py-3 bg-accent-cyan text-gray-900 font-semibold rounded-xl hover:bg-accent-cyan/90 transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-accent-cyan/25"
                 type="button"
               >
-                Try Again
+                Reintentar
               </button>
               
               <button 
@@ -152,19 +141,21 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                 className="flex-1 px-6 py-3 bg-transparent border-2 border-accent-cyan text-accent-cyan font-semibold rounded-xl hover:bg-accent-cyan hover:text-gray-900 transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-accent-cyan/25"
                 type="button"
               >
-                Reload Page
+                Recargar página
               </button>
             </div>
 
             <p className="text-sm text-text-secondary">
-              If the problem persists, please{' '}
-              <a 
-                href="mailto:your.email@example.com" 
+              Si el problema persiste,{' '}
+              <a
+                href={PERSONAL_INFO.email ? `mailto:${PERSONAL_INFO.email}` : WHATSAPP_CONFIG.url('Hola Daniel, encontré un error en tu portafolio.')}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-accent-cyan hover:text-accent-cyan/80 transition-colors underline"
               >
-                contact support
+                avísame
               </a>
-              {' '}or try refreshing your browser.
+              {' '}o intenta actualizar el navegador.
             </p>
           </div>
         </div>
